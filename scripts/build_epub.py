@@ -121,6 +121,17 @@ INDEX_PAGES = range(397, 411)
 
 M = "$ ^{1} $"         # a footnote marker, as the OCR writes it
 
+VERSE_LINE = "\x07"       # a line break in verse, put in by PROOFREADING
+VERSE_INDENT = "\x08"     # a line of verse set in
+
+
+def verse(*lines):
+    """The OCR's lines of a piece of verse, a paragraph each, and the one verse paragraph they become. A line that
+    starts with a tab is set in, as printed."""
+    plain = [l.lstrip("\t") for l in lines]
+    return "\n\n".join(plain), f" {VERSE_LINE} ".join(VERSE_INDENT * (l != p) + p for l, p in zip(lines, plain))
+
+
 PROOFREADING = [
     # the book's Masonic abbreviation sign, three dots in a triangle (∴)
     (12, "Our V.:.: I.:.: Brother", "Our V∴ I∴ Brother"),
@@ -170,7 +181,33 @@ PROOFREADING = [
     (248, "the ṯdā nādī", "the <i>īdā nādī</i>"),
     (292, "felicitus", "felicitous"),                                    # the brace's label, set in the table
     # a footnote the OCR read as text (the notes come from proofreading/footnotes.md)
-    (294, "\n\nMorals and Dogma, by Albert Pike, p. 220.", ""),
+    (294, "\n\nMorals and Dogma, by Albert Pike, p. 220.", ""),    # found by comparing with the retyped text (compare_retyped.py): misreadings the OCR shares with one reading
+    (332, "from Freemasoury is", "from Freemasonry is"),
+    (57, "the Timxus of Plato", "the <i>Timæus</i> of Plato"),
+    (144, "extensive archaeological", "extensive archæological"),
+    # the printer's signature numbers at the foot of the first page of a sheet, read as text
+    (305, "about natural 32\n", "about natural\n"),
+    (387, "that supports 42\n", "that supports\n"),
+    # verse, which the OCR gives a paragraph a line
+    (140, "## I strive to live with love and care Upon the level, by the square",       # read as a heading
+     "I strive to live with love and care " + VERSE_LINE + " Upon the level, by the square."),
+    (141, *verse("O square thyself for use; a stone that may", "Fit in the wall is not left in the way.")),
+    (251, *verse("The rich man leaves his rank and state", "\tOutside the Mason's door ;",
+                 "The poor man meets his true respect", "\tUpon the chequered floor.")),
+    (312, *verse("Cease to do evil ;", "Learn to do well ;", "Cleanse your own heart ;",
+                 "This is the religion of the Buddhas.")),
+    # the Preface's signature, which the OCR left out
+    (18, "would not have been possible.", "would not have been possible.\n\nC. W. L."),
+    # chapter openings, set in small capitals, which the OCR read in lower case
+    (71, "It is customary in speaking", "IT is customary in speaking"),
+    (346, "In Chapter VI we have", "IN Chapter VI we have"),
+    # p. 313: two lines read twice, two speeches run together, and a line left out
+    (369, "His glance?\n\nHis glance?\n\nW. S. W.—The world would cease to be, R. W. M. R. W. M.—W. J. W., is His "
+          "light then in all ?\n\nW. J. W.—It is, R. W. M., but in some it is\n\nW. J. W.—It is, R. W. M., but in some "
+          "it is hidden through ignorance.\n\n",
+     "His glance?\n\nW. S. W.—The world would cease to be, R. W. M.\n\nR. W. M.—W. J. W., is His light then in all "
+     "?\n\nW. J. W.—It is, R. W. M., but in some it is hidden through ignorance.\n\nR. W. M.—W. S. W., what then is "
+     "our work ?\n\n"),
 ]
 
 
@@ -519,6 +556,8 @@ def typeset(s):
     s = re.sub(r"\s+’(?=[\s,.;:—”)]|$)", "’", s)
     s = re.sub(r"\s+" + NOTE_IN, NOTE_IN, s)                    # a marker sits on its word
     s = re.sub(r"\s{2,}", " ", s).strip()
+    s = re.sub(r"\s*" + VERSE_LINE + r"\s*", "<br/>", s)
+    s = s.replace(VERSE_INDENT, '<span class="verse-indent"></span>')
     return re.sub(r"\x03([^\x04]+)\x04", lambda m: pb(m.group(1)), s)
 
 
@@ -541,10 +580,10 @@ def flat_italics(s):
 def small_caps_opening(s):
     """The book sets the first word of a chapter or section in capitals ("THE origins …"): show it in small
     capitals."""
-    m = re.match(r"([A-Z][A-Z’']+)(?=[\s,.:;—])", s)
+    m = re.match(r"([“\"‘]?)((?:A )?[A-Z][A-Z’']+)(?=[\s,.:;—])", s)        # “THE interior …; A PARALLEL
     if m:
-        w = m.group(1)
-        return f'<span class="sc">{w[0]}{w[1:].lower()}</span>' + s[m.end():]
+        q, w = m.groups()
+        return q + f'<span class="sc">{w[0]}{w[1:].lower()}</span>' + s[m.end():]
     return s
 
 
@@ -558,10 +597,13 @@ def pb(label):
 
 
 def runs_on(prev, text):
-    """Does `text` continue the paragraph `prev`? Only when `prev` stops mid-sentence."""
+    """Does `text` continue the paragraph `prev`? When `prev` stops mid-sentence, or `text` starts in lower case
+    (a page that ends with a full stop after an abbreviation, "the S.D.", or a closing quotation mark)."""
     prev = re.sub(r"\x03[^\x04]*\x04|</?i>|\x05|" + NOTE_IN + r"\d" + NOTE_OUT, "", prev).rstrip()
     if not prev or prev.upper() == prev:
         return False
+    if re.match(r"(\x03[^\x04]*\x04)*[a-z]", text):
+        return True
     if prev.endswith("-") and not prev.endswith("--"):
         return True
     return bool(re.search(r"[A-Za-z0-9,;—]$", prev))
@@ -595,7 +637,7 @@ class Section:
         marks = "".join(self.pending)
         self.pending = []
         k = len(self.items) - 1
-        while k >= 0 and self.items[k][0] in ("fig", "plate"):
+        while k >= 0 and self.items[k][0] in ("fig", "plate", "table"):     # set in the text, or at the foot of the page
             k -= 1
         last = self.items[k] if k >= 0 else None
         # a quotation in small print after a line of the main text ("And again;") starts a paragraph of its own
@@ -681,7 +723,9 @@ def build_sections(pages):
                 kind = "p"                       # a line the OCR took for a heading
             if kind == "p" and any(start_key(text).startswith(k) for p, k in small if p == pdf):
                 text = SMALL + text
-            current.add(kind, text)
+            # the signature at the end of the Foreword and the Preface: short lines, each its own
+            signature = current in (foreword, preface) and len(re.sub(r"<[^>]+>", "", text)) < 30
+            current.add(kind, text, joinable=not signature)
         numbers = sorted(n for _, n, _ in page_notes)
         markers = sorted(int(n) for n in re.findall(NOTE_IN + r"(\d)" + NOTE_OUT + r"(?!=)", pages[pdf]))
         if numbers != markers:
@@ -825,9 +869,10 @@ def render_items(sec, refs=None):
             return (f'<a class="fn-ref" epub:type="noteref" role="doc-noteref" id="ref{k}" '
                     f'href="#note{k}">{m.group(1)}</a>')
         t = re.sub(NOTE_IN + r"(\d)" + NOTE_OUT, mark, t)
+        t = re.sub(r"\bO LORD\b", 'O <span class="sc">Lord</span>', t)      # p. 305, in small capitals
         if first:
             t = after_marks(t, small_caps_opening)
-        cls = " ".join(c for c, on in (("first", first), ("small-print", small_type)) if on)
+        cls = " ".join(c for c, on in (("first", first), ("small-print", small_type), ("verse", "<br/>" in t)) if on)
         out.append(f'<p class="{cls}">{t}</p>' if cls else f"<p>{t}</p>")
         first = False
     return out, len(refs)
@@ -873,7 +918,12 @@ def signed(sec):
 def render_signed(sec, heading):
     sigs = signed(sec)
     body, n = render_items(sec)
-    body.append('<div class="signature">' + "".join(f"<p>{typeset(t)}</p>" for _, t, _ in sigs) + "</div>")
+    def line(t):
+        t = typeset(t)
+        if re.fullmatch(r"[A-Z]{2,}( [A-Z]{2,})+", t):           # ANNIE BESANT, in small capitals
+            return f'<p><span class="sc">{t.title()}</span></p>'
+        return f"<p>{t}</p>"
+    body.append('<div class="signature">' + "".join(line(t) for _, t, _ in sigs) + "</div>")
     return page_doc(sec.title, header("", heading) + "\n".join(body) + notes_html(sec, n))
 
 
@@ -1030,7 +1080,7 @@ def link_references(docs, chapters):
 
 
 # The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.0", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.1", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/the-hidden-life-in-freemasonry"
 
 
@@ -1047,8 +1097,9 @@ def about_page():
 by the Theosophical Publishing House at Adyar, Madras, in 1926. The second edition (1928) adds a chapter, “The Higher
 Degrees”, and a few passages and notes; they are not in this edition.</p>
 <p>The text was read from Google’s scan of the University of Michigan’s copy and checked against two further
-readings of the same scan. The footnotes, which the reading of the scan mostly lost, were read off the page one by
-one. The figures and plates are cropped from the scan. The 1926 page numbers are kept: your reader’s “go to page”
+readings of the same scan, and against a retyped text of the second edition. The footnotes, which the reading of the scan mostly lost, were read off the page one by
+one. The figures and plates are cropped from the scan; the five plates the book prints sideways
+(I, II, V, VII and XI) are turned upright. The 1926 page numbers are kept: your reader’s “go to page”
 uses them, and the book’s index links to its pages. The long quotations, which the book sets in smaller type, are
 smaller here too, and the list of the forty qualities (pp. 292–3) is set as a table. A former reader’s pencilled note
 at the foot of p. 38 is left out.</p>
@@ -1058,7 +1109,9 @@ first is followed.</p>
 <p>The index is the book’s own. Where it gives a wrong page, the right one is put in, so that the link goes there:
 “Consecration, incense used at” (printed 182, for 132), “Elementals” (168-0, for 168-70) and “Fire, the sacred”
 (182-3, for 132-3). “Mauls” is printed “Manls”.</p>
-<p>The book is in the public domain: C. W. Leadbeater died in 1934 and Annie Besant in 1933.</p>""" + edition_credit())
+<p>The book is in the public domain: C. W. Leadbeater died in 1934 and Annie Besant in 1933. The plates and figures
+are not signed; the author’s preface thanks the Rev. E. Warner and Mrs. M. R. St. John for drawing the
+illustrations.</p>""" + edition_credit())
 
 
 def contents_page(chapters, sec):

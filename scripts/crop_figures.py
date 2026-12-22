@@ -58,6 +58,9 @@ PLATES = {
 }
 COLOURED = {"plate01", "plate08", "plate11"}     # the others are black and white; the scan gives some a tint
 CAPTIONED = {"plate03", "plate06", "plate09"}   # plates whose box takes in the printed caption below them
+# plates printed sideways, to fit a wide picture on the page (their captions run up the right-hand edge): turned
+# upright here, so that a reader need not turn the book
+SIDEWAYS = {"plate01", "plate02", "plate05", "plate07", "plate11"}
 PLATE_HEIGHT = 1800        # plates are reduced to this height (about 300 dpi at their printed size)
 
 
@@ -115,6 +118,8 @@ def main():
             plate = ImageOps.autocontrast(plate.convert("RGB"), cutoff=0.5)
         if plate.height > PLATE_HEIGHT:
             plate = plate.resize((plate.width * PLATE_HEIGHT // plate.height, PLATE_HEIGHT), Image.LANCZOS)
+        if name in SIDEWAYS:
+            plate = plate.rotate(-90, expand=True)                # a quarter turn clockwise
         plate.convert("RGB" if plate.mode == "RGB" else "L").save(PLATE_OUT / f"{name}.jpg", quality=82, optimize=True)
         print(f"{name}: scan page {pdf}, {plate.width} × {plate.height} {plate.mode}")
 

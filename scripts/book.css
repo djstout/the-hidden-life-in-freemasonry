@@ -451,6 +451,17 @@ p.small-print {
   line-height: 1.45;
 }
 
+/* Verse: a line each, set in from the margin */
+p.verse {
+  text-indent: 0;
+  text-align: left;
+  margin: 0.6em 0 0.6em 2em;
+}
+span.verse-indent {
+  display: inline-block;
+  width: 1.2em;
+}
+
 /* Tertium Organum */
 .book-subtitle {
   text-indent: 0;
@@ -493,10 +504,6 @@ div.signature p {
   text-indent: 0;
   text-align: right;
   margin: 0;
-}
-div.signature p:first-child {
-  font-variant: small-caps;
-  letter-spacing: 0.04em;
 }
 p.toc-summary {
   text-indent: 0;

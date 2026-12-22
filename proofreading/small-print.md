@@ -2,7 +2,7 @@
 
 Written by `scripts/find_small_print.py`: the paragraphs the book sets in smaller type (mostly long quotations), found by the spacing of their lines. The build sets them smaller. Delete a wrong row, or add a missed one.
 
-87 paragraphs.
+90 paragraphs.
 
 | scan page | paragraph begins |
 | --- | --- |
@@ -36,6 +36,8 @@ Written by `scripts/find_small_print.py`: the paragraphs the book sets in smalle
 | 130 | With every day, the identity between the animal |
 | 131 | Science may well say that there is no |
 | 137 | According to a pronouncement of Grand Lodge, the |
+| 140 | I strive to live with love and care |
+| 141 | O square thyself for use; a stone that may |
 | 153 | If we inscribe within a circle a triangle, |
 | 154 | of the triangle, and this line will be |
 | 158 | It is a symbol of the Universe, and |
@@ -49,13 +51,13 @@ Written by `scripts/find_small_print.py`: the paragraphs the book sets in smalle
 | 177 | During the ceremony appropriate music is played, the |
 | 178 | V, three long dignified strokes to the right |
 | 179 | later than his predecessor. The above-mentioned position of |
-| 192 | In the course of involution the Second great |
 | 242 | The Candidate should clearly understand the obligations he |
 | 242 | I. The candidate undertakes to try to lead |
 | 242 | II. He undertakes to attend regular meetings of |
 | 243 | These are usually held once or twice a |
 | 243 | III. He undertakes to remain in the Order |
 | 243 | IV. The Candidate is bound to true Masonic |
+| 251 | The rich man leaves his rank and state |
 | 257 | This does not mean of good reputation. It |
 | 272 | It took place accordingly, with all the splendour |
 | 273 | made my journeys, which were not very long |
@@ -74,6 +76,7 @@ Written by `scripts/find_small_print.py`: the paragraphs the book sets in smalle
 | 307 | I will behold Thy presence in righteousness : |
 | 307 | This term is a misreading of the original |
 | 308 | of chambers on each storey and the winding |
+| 312 | Cease to do evil; |
 | 314 | The s. . . of f. . . |
 | 314 | O. . ., but obedience to the rules |
 | 314 | can hope to be preserved only if we |

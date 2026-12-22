@@ -48,6 +48,12 @@ jobs:
           # every list is at zero
           ! grep -hE '\*\*[1-9][0-9]*\*\*' proofreading/worklist.md
 
+      - name: Compare with the retyped text
+        run: |
+          python3 scripts/compare_retyped.py
+          # the list to check is at zero
+          ! grep -hE '\*\*[1-9][0-9]*\*\*' proofreading/retyped.md
+
       - name: The committed files are up to date
         run: |
           # the EPUB records when it was built; compare everything else
@@ -57,5 +63,5 @@ jobs:
           unzip -q /tmp/old.epub -d /tmp/old
           sed -i '/dcterms:modified/d' /tmp/new/OEBPS/package.opf /tmp/old/OEBPS/package.opf
           diff -r /tmp/old /tmp/new || { echo "::error::build/ is out of date: run scripts/build_epub.py and commit the EPUB"; exit 1; }
-          git diff --exit-code -- proofreading/worklist.md \
+          git diff --exit-code -- proofreading/worklist.md proofreading/retyped.md \
             || { echo "::error::run the scripts in scripts/ and commit what they write"; exit 1; }

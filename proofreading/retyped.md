@@ -1,0 +1,371 @@
+# The edition and the retyped text
+
+Written by `scripts/compare_retyped.py`: the edition compared word by word with the Internet Archive's retyped text (from the 1928 edition). Check the first list against the scan: fix the edition in `PROOFREADING` in `scripts/build_epub.py`, or record the edition's word in `proofreading/book-errors.md` as `Retyped: word, p. N`.
+
+- The retyped text and a reading of the scan disagree with the edition: **0**
+
+## The retyped text and a reading of the scan disagree with the edition (0)
+
+_None._
+
+## Other differences (309)
+
+1928 changes, slips in the retyped text, and spellings kept as printed: for reading, not clearing.
+
+- p. vii (scan 13): edition `—`, retyped `author's preface` — annie besant december 25 1925 *^* the masonic fellowship differs from
+- p. ix (scan 15): edition `a`, retyped `—` — find a good position on *a* succulent leaf and to assimilate
+- p. x (scan 16): edition `may`, retyped `map` — devote themselves to the effort *may* gain them in advance of
+- p. x (scan 16): edition `—`, retyped `op cit pp 9 10` — are normally trained to respond *^* it is by the use
+- p. x (scan 16): edition `1 op cit pp 9 10`, retyped `—` — and careful research extending over *1 op cit pp 9 10* more than forty years i
+- p. 1 (scan 25): edition `medi val`, retyped `mediaeval` — no further back than the *medi val* guilds of operative masons though
+- p. 3 (scan 27): edition `churchward's`, retyped `churchward s` — to be found in bro *churchward's* most illuminative books signs and
+- p. 4 (scan 28): edition `—`, retyped `figure 1` — the temple in egypt was *^* a double square and in
+- p. 5 (scan 29): edition `—`, retyped `churchward the arcana of freemasonry p 43` — upon another forming an altar *^* upon which were laid their
+- p. 5 (scan 29): edition `—`, retyped `ibid p 44` — squares representing earth and heaven *^* one of them bore a
+- p. 5 (scan 29): edition `—`, retyped `515 ibid p 121` — the other signified to establish *^* this gateway was regarded as
+- p. 5 (scan 29): edition `amenta`, retyped `amenti` — to the higher world of *amenta* the world where the soul
+- p. 5 (scan 29): edition `—`, retyped `ibid p 47` — was known as the herald *^* the candidate was divested of
+- p. 7 (scan 31): edition `of f`, retyped `off` — suggestive of the f p *of f* though not exactly agreeing with
+- p. 7 (scan 31): edition `—`, retyped `churchward the arcana of freemasonry p 49` — whose voice must be obeyed *^* i have also seen a
+- p. 7 (scan 31): edition `—`, retyped `plate i as k mux ai'kus` — model of the doubleheaded axe *^* in those days the aprons
+- p. 7 (scan 31): edition `but they`, retyped `and` — aprons were made of leather *but they* were triangular that of the
+- p. 7 (scan 31): edition `1 churchward the arcana of freemasonry p 49`, retyped `—` — pyramid it is said that *1 churchward the arcana of freemasonry p 49* it was used for squaring
+- p. 8 (scan 32): edition `—`, retyped `churchward the arcana of freemasonry p 59` — the foundation of eternal law *^* the egyptians used the rough
+- p. 8 (scan 32): edition `—`, retyped `ibid p 60` — masons attach to them today *^* a wand surmounted by a
+- p. 8 (scan 32): edition `—`, retyped `still do so with a gesture` — so with a gesture which *^* were i at liberty to
+- p. 8 (scan 32): edition `1 churchward the arcana of freemasonry p 59 2 ibid p 60`, retyped `—` — to it in that attitude *1 churchward the arcana of freemasonry p 59 2 ibid p 60* this book of the dead
+- p. 9 (scan 37): edition `—`, retyped `w marsham adams the book of the master p 96` — secret house is its name *^* in ancient egypt they recognized
+- p. 9 (scan 37): edition `1 w marsham adams the book of the master p 96`, retyped `—` — forth from the most high *1 w marsham adams the book of the master p 96* students of eastern philosophy call
+- p. 10 (scan 38): edition `—`, retyped `see the secret doctrine by h p blavatsky` — in the book of dzyan *^* six of these were prehuman
+- p. 10 (scan 38): edition `successively`, retyped `in turn` — osiris died isis and nepthys *successively* tried to raise him but
+- p. 10 (scan 38): edition `amenta`, retyped `amenti` — world with the secrets of *amenta* a significant statement which seems
+- p. 10 (scan 38): edition `1 see the secret doctrine by h p blavatsky`, retyped `—` — which seems to suggest that *1 see the secret doctrine by h p blavatsky* the secrets which we possess
+- p. 13 (scan 41): edition `alban's`, retyped `albans` — deal is said about s *alban's* work for the craft and
+- p. 13 (scan 41): edition `medi val`, retyped `medieval` — to a great extent the *medi val* christian church after that there
+- p. 14 (scan 42): edition `—`, retyped `515 op cit p 303` — i am epitomizing this account *^* a century later we are
+- p. 14 (scan 42): edition `encyclop dias`, retyped `encyclopedias` — find him mentioned in the *encyclop dias* but not much information is
+- p. 14 (scan 42): edition `1 op cit p 308`, retyped `—` — movements he seems to have *1 op cit p 308* travelled about europe and he
+- p. 15 (scan 43): edition `s`, retyped `st` — last of the knights of *s* john of malta the man
+- p. 16 (scan 44): edition `—`, retyped `of masculine masonry` — said in an ancient catechism *^* q as a mason whence
+- p. 17 (scan 45): edition `twentiethcentury`, retyped `twentieth century` — exceedingly difficult to explain to *twentiethcentury* readers all that this work
+- p. 17 (scan 45): edition `1 our`, retyped `the` — when i myself lived there *1 our* first idea of its meaning
+- p. 18 (scan 46): edition `lovingkindness`, retyped `loving4dndness` — yet at the same time *lovingkindness* and gentleness and in all
+- p. 21 (scan 49): edition `richlydecorated`, retyped `richly decorated` — nile slowflowing and majestic and *richlydecorated* barges were used for all
+- p. 23 (scan 51): edition `—`, retyped `5 1` — his infinite power to mankind *^* the cult of the gods
+- p. 23 (scan 51): edition `s`, retyped `st` — just as christians look to *s* michael and to our lady
+- p. 23 (scan 51): edition `s`, retyped `st` — who follow the leadership of *s* michael and of our lady
+- p. 24 (scan 52): edition `work`, retyped `york` — which she represented the hidden *work* no doubt the really religious
+- p. 28 (scan 56): edition `—`, retyped `op cit p 71` — in ancient types of man *^* sir arthur keith remarks that
+- p. 28 (scan 56): edition `1 op cit p 71`, retyped `—` — was a prince of india *1 op cit p 71* in a few generations the
+- p. 29 (scan 57): edition `9564`, retyped `9 564` — the mountains of arabia in *9564* b c the prophecy was
+- p. 29 (scan 57): edition `tim us`, retyped `timaeus` — the deluge mentioned in the *tim us* of plato at the same
+- p. 38 (scan 66): edition `—`, retyped `see ch ii on the pillars` — measurements of the great pyramid *^* he did not succeed because
+- p. 38 (scan 66): edition `1 see ch ii on the pillars`, retyped `—` — say that while external ceremonial *1 see ch ii on the pillars* and even the traditional ornamentation
+- p. 40 (scan 68): edition `—`, retyped `glimpses of masonic history` — it in my next volume *^* it is principally along this
+- p. 40 (scan 68): edition `it seems to`, retyped `though there` — down to us in europe *it seems to* have been conveyed to rome
+- p. 40 (scan 68): edition `by soldiers`, retyped `about 200 b c and again through the medium` — have been conveyed to rome *by soldiers* of the invading armies of
+- p. 40 (scan 68): edition `invading armies`, retyped `soldiers returning from the campaigns` — rome by soldiers of the *invading armies* of vespasian and titus and
+- p. 40 (scan 68): edition `and so it came to be part of`, retyped `from` — armies of vespasian and titus *and so it came to be part of* the ceremony and teaching of
+- p. 40 (scan 68): edition `ceremony and teaching of the roman`, retyped `—` — to be part of the *ceremony and teaching of the roman* collegia from them it was
+- p. 40 (scan 68): edition `from them it`, retyped `this mingled tradition` — teaching of the roman collegia *from them it* was handed on through the
+- p. 40 (scan 68): edition `persecutions`, retyped `persecution` — a better age dawned and *persecutions* became less fierce it came
+- p. 41 (scan 69): edition `hope to publish`, retyped `have published some of` — to this matter and i *hope to publish* its results very shortly in
+- p. 41 (scan 69): edition `very shortly`, retyped `—` — hope to publish its results *very shortly* in the form of a
+- p. 41 (scan 69): edition `form`, retyped `book just mentioned glimpses` — results very shortly in the *form* of a book on the
+- p. 41 (scan 69): edition `a book on the inner`, retyped `masonic` — shortly in the form of *a book on the inner* history of freemasonry much of
+- p. 41 (scan 69): edition `of freemasonry`, retyped `—` — book on the inner history *of freemasonry* much of the ancient wisdom
+- p. 41 (scan 69): edition `but`, retyped `and` — come back in new bodies *but* bringing with us the old
+- p. 44 (scan 72): edition `—`, retyped `plate iii` — due east and west should *^* be isolated where it is
+- p. 44 (scan 72): edition `—`, retyped `of the british jurisdiction` — as usually arranged by comasons *^* the floor of the lodge
+- p. 46 (scan 78): edition `—`, retyped `as we have already said` — a rule for the masons *^* the egyptian origin of masonry
+- p. 47 (scan 79): edition `freemasons`, retyped `freemason's` — that the covering of a *freemasons* lodge is a celestial canopy
+- p. 48 (scan 80): edition `mackey`, retyped `figure 2 fio 2 mac key` — which the host is reserved *mackey* in his lexicon of freemasonry
+- p. 51 (scan 83): edition `symbol`, retyped `device` — could not err the same *symbol* also signifies the first manifestation
+- p. 51 (scan 83): edition `of dzyan`, retyped `ofdzyan` — the deity in the book *of dzyan* the same symbol but without
+- p. 51 (scan 83): edition `symbol`, retyped `emblem` — book of dzyan the same *symbol* but without the two lines
+- p. 55 (scan 87): edition `frieze`, retyped `friezes` — above the capital then the *frieze* which is a straight piece
+- p. 57 (scan 93): edition `—`, retyped `plate v plvii ruins of creek temple` — the other side of death *^* on the top of the
+- p. 58 (scan 94): edition `done`, retyped `cone` — the great gothic building was *done* broadly speaking about the same
+- p. 61 (scan 101): edition `motorcar`, retyped `motor car` — a more modern simile his *motorcar* in which he goes about
+- p. 63 (scan 103): edition `polestars`, retyped `pole stars` — of the north and south *polestars* when the fact is that
+- p. 64 (scan 104): edition `fig`, retyped `figure 3 frc` — earth as in fig 3 *fig* 3 how the four quarters
+- p. 64 (scan 104): edition `fig`, retyped `figure` — be understood from fig 4 *fig* 4 the first symbol shows
+- p. 64 (scan 104): edition `—`, retyped `w fio` — from fig 4 fig 4 *^* the first symbol shows the
+- p. 65 (scan 105): edition `tattu`, retyped `tartu` — quarters it is said that *tattu* is thus the place established
+- p. 65 (scan 105): edition `—`, retyped `figure 5 and 6 fio 5 fro 6` — earth with its four quarters *^* in the hieroglyphs the form
+- p. 65 (scan 105): edition `of ani`, retyped `ofani` — 5 while in the papyrus *of ani* it appears as in fig
+- p. 66 (scan 106): edition `—`, retyped `figure 7 b o o i porchway temple i 1 flo 7` — show the position of the *^* pillars in relation to the
+- p. 67 (scan 111): edition `—`, retyped `1 2` — half a cubit the total *^* height was 221 2 cubits
+- p. 67 (scan 111): edition `221 2`, retyped `22` — cubit the total height was *221 2* cubits as the cubit is
+- p. 68 (scan 112): edition `—`, retyped `plate vi pi ah vi huaf of tm nttchval` — and other documents were kept *^* the chapiters which fit on
+- p. 70 (scan 118): edition `—`, retyped `plate vii pun vii iii ihapitih` — and giving an effect not *^* unlike that of the points
+- p. 73 (scan 121): edition `chainwork`, retyped `chain work` — planet of ours underneath the *chainwork* a beautifully executed system of
+- p. 74 (scan 122): edition `—`, retyped `1 80` — the firemist are carried out *^* the three bands of lilies
+- p. 74 (scan 122): edition `grades`, retyped `grads` — enlightenment of humanity these three *grades* of initiates seem to correspond
+- p. 77 (scan 125): edition `and`, retyped `end` — mind the pillar of horus *and* conjoined with it in order
+- p. 78 (scan 126): edition `may`, retyped `map` — for the occult path and *may* thus reach the circle within
+- p. 78 (scan 126): edition `—`, retyped `new encyclopaedia ii 280` — by their passages or channels *^* they form also the portal
+- p. 78 (scan 126): edition `1 new encyclop dia ii 280`, retyped `—` — to their divine source and *1 new encyclop dia ii 280* it is only by passing
+- p. 79 (scan 127): edition `w`, retyped `p` — s w and w j *w* sit at triangular tables beside
+- p. 79 (scan 127): edition `chald an`, retyped `chaldaean` — arrangement is derived from the *chald an* system several writers have made
+- p. 80 (scan 128): edition `—`, retyped `chapter iii the fittings of the lodge` — attribution of any such meaning *^* the ornaments the interior fittings
+- p. 83 (scan 131): edition `particle whether`, retyped `particlewhether` — it from the sun each *particle whether* you call it organic or
+- p. 83 (scan 131): edition `—`, retyped `the secret doctrine i 281` — or inorganic is a life *^* in looking then at our
+- p. 83 (scan 131): edition `1 the secret doctrine i 281`, retyped `—` — mosaic pavement i have even *1 the secret doctrine i 281* seen a case in which
+- p. 84 (scan 132): edition `lovers`, retyped `lover's` — as a cord forming true *lovers* knots which surrounds the tracing
+- p. 86 (scan 134): edition `y h v h`, retyped `yhvh` — that letter their sacred word *y h v h* standing for jehovah in comasonic
+- p. 89 (scan 137): edition `rigveda`, retyped `rig veda` — the zendavesta the shasters the *rigveda* or any other volume in
+- p. 89 (scan 137): edition `—`, retyped `sidelights on freemasonry p 47` — rigveda or any other volume *^* in the grand lodge of
+- p. 89 (scan 137): edition `—`, retyped `sidelights on freemasonry p 50` — are numbered among the officers *^* freemasonry has always been liberal
+- p. 89 (scan 137): edition `1 sidelights on freemasonry p 47 2 ibid p 50`, retyped `—` — not excluded from the order *1 sidelights on freemasonry p 47 2 ibid p 50* provided he believe in the
+- p. 90 (scan 138): edition `believe`, retyped `believes` — ibid p 50 provided he *believe* in the glorious architect of
+- p. 91 (scan 139): edition `stood`, retyped `stool` — lower mind thus the triangle *stood* for the individuality or soul
+- p. 91 (scan 139): edition `for`, retyped `fur` — or soul and the square *for* the personality the two together
+- p. 92 (scan 140): edition `encyclop dia`, retyped `encyclopaedia` — geometrical figure in his masonic *encyclop dia* kenning mentions that the square
+- p. 93 (scan 141): edition `o`, retyped `—` — ancient persian inscription which runs *o* square thyself for use a
+- p. 93 (scan 141): edition `fig`, retyped `figure` — in the world fig 8a *fig* 8 this long line with
+- p. 93 (scan 141): edition `—`, retyped `r i w h fro s` — world fig 8a fig 8 *^* this long line with two
+- p. 94 (scan 142): edition `news was`, retyped `new s way` — in the forests there his *news was* a confirmation of that which
+- p. 94 (scan 142): edition `slight`, retyped `alight` — case there is a very *slight* admixture of aryan blood at
+- p. 95 (scan 143): edition `they`, retyped `the` — where it was mountainous when *they* returned a long time after
+- p. 95 (scan 143): edition `axe`, retyped `age` — was the god of the *axe* the same symbol was also
+- p. 95 (scan 143): edition `axe`, retyped `age` — by this symbol of the *axe* which was their sign for
+- p. 96 (scan 144): edition `arch ological`, retyped `archaeological` — would have quite recently extensive *arch ological* researches have been made in
+- p. 96 (scan 144): edition `axe`, retyped `age` — no statue but the double *axe* was there set up as
+- p. 96 (scan 144): edition `—`, retyped `figure 9 fig 9` — the labrys that is the *^* origin of the word labyrinth
+- p. 98 (scan 146): edition `—`, retyped `plate viii i ml 4krov hi ps` — of his lodge i do *^* not know its material but
+- p. 98 (scan 146): edition `—`, retyped `plate ii b` — hall mentioned in chapter i *^* from it osiris governs or
+- p. 98 (scan 146): edition `1 plate ii b`, retyped `—` — judging on behalf of the *1 plate ii b* father who remains in the
+- p. 100 (scan 152): edition `chald an`, retyped `chaldaean` — in paris engraved upon a *chald an* intaglio made of green jasper
+- p. 100 (scan 152): edition `—`, retyped `k` — horizontal an inverted t thus *^* this has the same significance
+- p. 102 (scan 154): edition `—`, retyped `figure 10` — in use among the egyptians *^* for the demonstration of the
+- p. 102 (scan 154): edition `5 he`, retyped `—` — triangle of ratio 3 4 *5 he* it is who also declares
+- p. 102 (scan 154): edition `—`, retyped `he` — 4 5 he it is *^* who also declares that his
+- p. 107 (scan 159): edition `ladderwise`, retyped `ladder wise` — and man himself are constructed *ladderwise* in an orderly organized sequence
+- p. 107 (scan 159): edition `lifeprocess`, retyped `life process` — evolution and resynthesis constituting the *lifeprocess* he can witness the descent
+- p. 108 (scan 160): edition `—`, retyped `op cit pp 6466` — stains of this imperfect world *^* on the ladder appear three
+- p. 109 (scan 161): edition `—`, retyped `op cit p 69` — none lives to himself alone *^* these three symbols also refer
+- p. 111 (scan 163): edition `arimath a`, retyped `arimathea` — the cup which joseph of *arimath a* is supposed to have held
+- p. 112 (scan 164): edition `—`, retyped `see fig 1 1` — and held by the lewis *^* an implement consisting of wedgeshaped
+- p. 112 (scan 164): edition `—`, retyped `figure 1 1` — by the lewis an implement *^* consisting of wedgeshaped pieces of
+- p. 112 (scan 164): edition `1 see fig 10`, retyped `—` — be in a state of *1 see fig 10* darkness and ignorance but gradually
+- p. 113 (scan 165): edition `—`, retyped `fig 11` — evolution and reincarnation we may *^* regard the rough ashlar as
+- p. 117 (scan 169): edition `—`, retyped `5 th edition` — the ritual of universal comasonry *^* with us also it is
+- p. 118 (scan 170): edition `business the`, retyped `businessthe` — the lodge thoughts of ordinary *business the* cares and worries and conflicts
+- p. 122 (scan 174): edition `—`, retyped `see plate i and fig 12` — church the ancient egyptian apron *^* was triangular with the apex
+- p. 122 (scan 174): edition `—`, retyped `figure 12` — the apron itself is everything *^* and that the band which
+- p. 122 (scan 174): edition `1 see plate i and fig 12`, retyped `—` — that the band which passes *1 see plate i and fig 12* round the body exists merely
+- p. 123 (scan 175): edition `an`, retyped `au` — system possessing like all sacraments *an* outward and visible side consisting
+- p. 123 (scan 175): edition `—`, retyped `the meaning of masonry p 21` — the veil of outward symbol *^* he reminds us how in
+- p. 123 (scan 175): edition `1 the meaning of masonry p 21`, retyped `—` — the body and acting through *1 the meaning of masonry p 21* it he tells us also
+- p. 124 (scan 176): edition `encyclop dia`, retyped `encyclopaedia art apron` — american masonry according to mackey's *encyclop dia* the apron is the same
+- p. 124 (scan 176): edition `1 art apron`, retyped `—` — lodge of england save that *1 art apron* instead of skyblue for the
+- p. 126 (scan 178): edition `r w`, retyped `rw` — he then returns to the *r w* m s pedestal bows and
+- p. 126 (scan 178): edition `ms`, retyped `m s` — for 18 and visiting p *ms* the swings to be divided
+- p. 126 (scan 178): edition `ms`, retyped `m s` — pedestal and censes the p *ms* the i p m receives
+- p. 126 (scan 178): edition `censes`, retyped `censer` — collectively and himself remaining stationary *censes* them successively beginning with those
+- p. 131 (scan 183): edition `mithras`, retyped `mithra` — and in the ceremonies of *mithras* all these people including the
+- p. 132 (scan 184): edition `—`, retyped `see the chaplain's and organist's work by the rev j t lawrence` — ceremony of consecrating a lodge *^* and the consecrating officer and
+- p. 132 (scan 184): edition `g a`, retyped `ga` — that he has to t *g a* o t u lighting the
+- p. 135 (scan 187): edition `—`, retyped `341` — dwelleth ever in our midst *^* we must not attach to
+- p. 136 (scan 188): edition `—`, retyped `chapter v the opening of the lodge 345` — the work of the lodge *^* the brethren assist when the
+- p. 138 (scan 190): edition `and`, retyped `mad` — have explained in the masters *and* the path how one who
+- p. 138 (scan 190): edition `thoughtform`, retyped `thought form` — begins by building a great *thoughtform* to act as a kind
+- p. 141 (scan 193): edition `—`, retyped `first` — i remember well that when *^* i first was elected r
+- p. 141 (scan 193): edition `first`, retyped `—` — remember well that when i *first* was elected r w m
+- p. 141 (scan 193): edition `motherlodge`, retyped `mother lodge` — r w m of my *motherlodge* i had to do all
+- p. 142 (scan 194): edition `fix`, retyped `fig` — the best results we must *fix* our minds strongly upon what
+- p. 142 (scan 194): edition `purpose not`, retyped `purposenot` — we come for a definite *purpose not* to get but to give
+- p. 143 (scan 195): edition `—`, retyped `361` — to the r w m *^* what is the symbolism here
+- p. 144 (scan 196): edition `o`, retyped `u` — designs of t g a *o* t u the man does
+- p. 148 (scan 200): edition `least`, retyped `last` — healthier friends one might at *least* regard it as an act
+- p. 150 (scan 202): edition `thoughtform`, retyped `thought form` — emotional and mental worlds this *thoughtform* is constructed for a definite
+- p. 150 (scan 202): edition `are`, retyped `arc` — and they as a rule *are* not we must also keep
+- p. 151 (scan 203): edition `a s`, retyped `as` — certain attitude of attention with *a s* p and s n both
+- p. 155 (scan 209): edition `—`, retyped `plate ix` — world one of those which *^* t g a o t
+- p. 156 (scan 210): edition `basketwork`, retyped `basket work` — the primary force just as *basketwork* might be woven round the
+- p. 158 (scan 212): edition `—`, retyped `the chakras and` — detail of this action in *^* the hidden side of things
+- p. 160 (scan 214): edition `he`, retyped `ho` — carelessly and without thinking what *he* is doing he opens himself
+- p. 160 (scan 214): edition `he`, retyped `be` — he is unaware for which *he* is unprepared and things may
+- p. 161 (scan 215): edition `ourselves`, retyped `our selves` — done our best to prepare *ourselves* for the work of the
+- p. 162 (scan 216): edition `self composed`, retyped `selfcomposed` — of man or his lower *self composed* of the lower mind which
+- p. 170 (scan 224): edition `he`, retyped `lie` — mental plane a rupadeva and *he* employs naturespirits and elemental essence
+- p. 171 (scan 225): edition `m s`, retyped `m's` — s w the r w *m s* lightglobe is the brightest of
+- p. 173 (scan 227): edition `devarepresentative`, retyped `deva representative` — part in the ceremony the *devarepresentative* usually remains floating above the
+- p. 174 (scan 228): edition `ds`, retyped `d s` — is escorted by the two *ds* with crossed wands to the
+- p. 174 (scan 228): edition `symbolical`, retyped `emblematical` — we esteem the three great *symbolical* lights in freemasonry simultaneously with
+- p. 174 (scan 228): edition `s`, retyped `st` — the ancient formula quoted by *s* john the evangelist at the
+- p. 175 (scan 229): edition `—`, retyped `s` — solar system while the c *^* and the s show further
+- p. 175 (scan 229): edition `as`, retyped `—` — manifests himself as spirit and *as* matter for there is nothing
+- p. 176 (scan 230): edition `himself`, retyped `the h o a t f` — this thoughtform a part of *himself* that the lodge has the
+- p. 176 (scan 230): edition `seventhray`, retyped `seventh ray` — is in charge of a *seventhray* angel however little the brn
+- p. 177 (scan 231): edition `temple the`, retyped `templethe` — a reproduction of a greek *temple the* rows of columns which support
+- p. 179 (scan 233): edition `devacaptains`, retyped `deva captains` — energetic in producing them the *devacaptains* of the three principal officers
+- p. 181 (scan 235): edition `he`, retyped `be` — while he is doing that *he* is supposed to be gaining
+- p. 183 (scan 237): edition `e a`, retyped `ea` — power of blessing of the *e a* is contained within the book
+- p. 186 (scan 240): edition `—`, retyped `515 see notes to page 25` — persons of questionable moral worth *^* the lord christ out of
+- p. 186 (scan 240): edition `be`, retyped `he` — power in masonry seems to *be* by no means so unalterably
+- p. 186 (scan 240): edition `1 see notes to page 25`, retyped `—` — essential to the validity of *1 see notes to page 25* the rites except when degrees
+- p. 188 (scan 242): edition `—`, retyped `chapter vi initiation` — and to the very few *^* the candidate when any member
+- p. 188 (scan 242): edition `i`, retyped `a` — expected to discharge them honourably *i* the candidate undertakes to try
+- p. 188 (scan 242): edition `ii`, retyped `b` — the improvement of his character *ii* he undertakes to attend regular
+- p. 189 (scan 243): edition `iii`, retyped `c` — he shows in this service *iii* he undertakes to remain in
+- p. 189 (scan 243): edition `introducer`, retyped `introduces` — the candidate should ask his *introducer* for information regarding the work
+- p. 189 (scan 243): edition `iv`, retyped `d` — be most congenial to him *iv* the candidate is bound to
+- p. 193 (scan 247): edition `show`, retyped `shove` — a token of sincerity to *show* that the candidate has no
+- p. 193 (scan 247): edition `—`, retyped `see ruth iv 7 8` — obligation or making an agreement *^* in ancient egypt there was
+- p. 193 (scan 247): edition `1 see ruth iv 7 8`, retyped `—` — with which he was touched *1 see ruth iv 7 8* at certain points it is
+- p. 197 (scan 251): edition `—`, retyped `471` — outer world do not count *^* the rich man leaves his
+- p. 204 (scan 258): edition `—`, retyped `op cit p 31` — the tongue of good report *^* every man pronounces his own
+- p. 204 (scan 258): edition `—`, retyped `491` — way into the true lodge *^* the stipulation that the candidate
+- p. 208 (scan 262): edition `—`, retyped `plate x i v i hi 1ki1so kwtai` — and understanding of its ritual *^* the three symbolical journeys when
+- p. 209 (scan 263): edition `not`, retyped `pot` — by perils which he could *not* understand it is not probable
+- p. 216 (scan 272): edition `d'armes`, retyped `d amies` — the first with a cliquetis *d'armes* blanches in the second and
+- p. 216 (scan 272): edition `—`, retyped `1` — with a cliquetis d'armes blanches *^* in the second and perfect
+- p. 216 (scan 272): edition `the`, retyped `tile` — the siege of strasburg and *the* account which is dated 1807
+- p. 217 (scan 273): edition `a s`, retyped `as` — right angles h to h *a s* about n i long the
+- p. 218 (scan 274): edition `of t`, retyped `oft` — third s are similar but *of t* and f i respectively three
+- p. 218 (scan 274): edition `g a`, retyped `ga` — in the plans of the *g a* himself to the p m
+- p. 218 (scan 274): edition `e a`, retyped `ea` — tool but even now the *e a* should learn to reverence it
+- p. 219 (scan 275): edition `fix`, retyped `fig` — this attitude each bro should *fix* his attention upon the candidate
+- p. 220 (scan 276): edition `—`, retyped `see the science of the sacraments p 315` — the ordination of the subdeacon *^* now that the solemn o
+- p. 220 (scan 276): edition `1 see the science of the sacraments p 315`, retyped `—` — writings but in every true *1 see the science of the sacraments p 315* believer's heart the light of
+- p. 221 (scan 277): edition `the e l l`, retyped `thee 1i` — which we have our being *the e l l* s on being restored to
+- p. 222 (scan 278): edition `a w`, retyped `aw` — a s a g and *a w* the s in this degree
+- p. 224 (scan 280): edition `—`, retyped `515 the e a handbook pp 78 79` — the lodge will certainly suffer *^* after this advice has been
+- p. 224 (scan 280): edition `1 the e a handbook pp 78 79`, retyped `—` — the northeast part of the *1 the e a handbook pp 78 79* lodge that being the point
+- p. 226 (scan 282): edition `s`, retyped `st` — progress purification illumination and perfection *s* paul said we speak wisdom
+- p. 227 (scan 283): edition `s`, retyped `st` — as being so used what *s* paul said was we teach
+- p. 227 (scan 283): edition `s`, retyped `st` — was only a preliminary stage *s* clement of alexandria one of
+- p. 229 (scan 285): edition `2`, retyped `2n` — its radius i e mathematically *2* it is interesting too that
+- p. 229 (scan 285): edition `—`, retyped `op cit p 95` — eccentricity of the earth's orbit *^* the great pyramid was a
+- p. 229 (scan 285): edition `1 op cit p 95`, retyped `—` — some criminal muhammadan fanatics had *1 op cit p 95* not destroyed the outer casing
+- p. 230 (scan 286): edition `encyclop dia`, retyped `encyclopedia` — the eleventh edition of the *encyclop dia* britannica it is given as
+- p. 230 (scan 286): edition `085`, retyped `08` — egyptians made it 92 996 *085* miles who shall say that
+- p. 234 (scan 290): edition `—`, retyped `chapter vii the second degree` — for cutting and penetrating matter *^* the questions a parallel has
+- p. 235 (scan 291): edition `—`, retyped `see p 88` — lodge just perfect and regular *^* then comes the quaintly expressed
+- p. 235 (scan 291): edition `1 see p 88`, retyped `—` — to hold it in three *1 see p 88* rooms the outermost being that
+- p. 236 (scan 292): edition `freemasonry's`, retyped `freemasonry s` — place at midday then comes *freemasonry's* curious description of itself as
+- p. 238 (scan 294): edition `—`, retyped `history of masonry rebold p 62` — by affection wisdom and labour *^* the whole world is but
+- p. 238 (scan 294): edition `1 history of masonry rebold p 62 2`, retyped `—` — bonds of science morality virtue *1 history of masonry rebold p 62 2* morals and dogma by albert
+- p. 239 (scan 295): edition `churchward's`, retyped `churchward s` — the following extract from dr *churchward's* arcana of freemasonry only a
+- p. 239 (scan 295): edition `—`, retyped `op cit p 75` — there shall be no war *^* this is a splendid testimony
+- p. 239 (scan 295): edition `1 op cit p 75`, retyped `—` — they are described as follows *1 op cit p 75* by the exercise of brotherly
+- p. 241 (scan 297): edition `of`, retyped `for` — second degree indicates the necessity *of* the conquest of that peculiar
+- p. 241 (scan 297): edition `ps`, retyped `p s` — and the l h s *ps* d because these are the
+- p. 246 (scan 302): edition `e a`, retyped `ea` — mastercolour was crimson in the *e a* degree while in the f
+- p. 249 (scan 305): edition `senses touch`, retyped `sensestouch` — and learns about the five *senses touch* hearing sight taste and smell
+- p. 251 (scan 307): edition `five steps`, retyped `fives s` — follow in his steps the *five steps* the candidate must now advance
+- p. 252 (scan 308): edition `—`, retyped `an examination of the masonic ritual p 31` — storey and ezek xli 7 *^* the f c s pass
+- p. 252 (scan 308): edition `s`, retyped `st` — mislaid be not deceived said *s* paul god is not mocked
+- p. 252 (scan 308): edition `1 an examination of the masonic ritual p 31`, retyped `—` — the exact result of what *1 an examination of the masonic ritual p 31* he has done in the
+- p. 254 (scan 310): edition `e a`, retyped `ea` — these rewards came to the *e a* as the natural result of
+- p. 255 (scan 311): edition `these`, retyped `the` — unfolding powers of the mind *these* last three ages may be
+- p. 256 (scan 312): edition `—`, retyped `62 1` — evil learn to do well *^* cleanse your own heart this
+- p. 258 (scan 314): edition `rs`, retyped `r s` — p y r or p *rs* e but in its essence
+- p. 261 (scan 317): edition `a s`, retyped `as` — and he receives the reply *a s* d s l in the
+- p. 262 (scan 318): edition `—`, retyped `chapter viii 64 1 the third degree` — to that whereby it lives *^* the opening of the lodge
+- p. 263 (scan 319): edition `the c`, retyped `thec` — find them on the c *the c* it will be remembered that
+- p. 263 (scan 319): edition `a s`, retyped `as` — was that they had found *a s* s in the c of
+- p. 264 (scan 320): edition `—`, retyped `65 1` — later on in the chapter *^* the working tools of the
+- p. 264 (scan 320): edition `with`, retyped `pith` — plan of the intended structure *with* the p the skilful architect
+- p. 265 (scan 321): edition `would`, retyped `could` — in chapter ii but i *would* here add that there is
+- p. 268 (scan 324): edition `—`, retyped `the m m's book by bro j s m ward p 22` — or err from that centre *^* both k are b because
+- p. 268 (scan 324): edition `ps`, retyped `p s` — and both h are s *ps* d because in this way
+- p. 269 (scan 325): edition `—`, retyped `the magic of freemasonry p 92` — description a sense of mystery *^* entering the lodge as he
+- p. 269 (scan 325): edition `1 the magic of freemasonry p 92`, retyped `—` — which is intended to do *1 the magic of freemasonry p 92* quickly for his vibrations what
+- p. 270 (scan 326): edition `—`, retyped `w` — object he first satisfies the *^* j w representing the body
+- p. 272 (scan 328): edition `—`, retyped `magic of freemasonry p 98 the` — false to his oath the *^* o needs no comment save
+- p. 272 (scan 328): edition `1 the magic of freemasonry p 98`, retyped `—` — taking part in the work *1 the magic of freemasonry p 98* of the lodge will be
+- p. 273 (scan 329): edition `—`, retyped `the secret doctrine vol iii p 503` — the lower through the higher *^* it is the pure akasha
+- p. 273 (scan 329): edition `will`, retyped `pill` — are ruled by the will *will* and desire are the higher
+- p. 273 (scan 329): edition `1 the secret doctrine vol iii p 503 2`, retyped `—` — passes into the whole body *1 the secret doctrine vol iii p 503 2* ibid p 537 ida and
+- p. 274 (scan 330): edition `—`, retyped `ibid p 547` — radiate all over the body *^* it is part of the
+- p. 274 (scan 330): edition `—`, retyped `figure 14 w w eta 14` — left of the sushumna and *^* the pingala on the 1
+- p. 274 (scan 330): edition `1 the secret doctrine vol iii p 547`, retyped `—` — and the pingala on the *1 the secret doctrine vol iii p 547* right be it understood that
+- p. 275 (scan 331): edition `14d`, retyped `4 d` — the drawing given in fig *14d* shows that it is also
+- p. 275 (scan 331): edition `14a`, retyped `14 a` — of that fire confers fig *14a* shows the stimulated ida after
+- p. 275 (scan 331): edition `14b`, retyped `14 b` — the pingala depicted in fig *14b* while at the raising the
+- p. 275 (scan 331): edition `14c`, retyped `14 c` — the sushumna illustrated by fig *14c* the stimulation of these nerves
+- p. 276 (scan 332): edition `1`, retyped `515` — to comprehend its inner meaning *1* the m m s book
+- p. 276 (scan 332): edition `m m`, retyped `mm` — its inner meaning 1 the *m m* s book p 3 hiram
+- p. 278 (scan 334): edition `ph nician`, retyped `phoenician` — were mostly worshippers of the *ph nician* deity tammuz afterwards called by
+- p. 280 (scan 336): edition `—`, retyped `op cit p 74` — a successor must be elected *^* bro ward further identifies hiram
+- p. 280 (scan 336): edition `1 op cit p 74`, retyped `—` — was not a personal name *1 op cit p 74* at all but a title
+- p. 284 (scan 340): edition `—`, retyped `masters and the path p 157 the` — was but a symbol the *^* raising of humanity humanity is
+- p. 284 (scan 340): edition `lifewave`, retyped `life wave` — animal kingdoms now that particular *lifewave* has reached the human kingdom
+- p. 284 (scan 340): edition `1 the masters and the path p 157`, retyped `—` — deliberate and often irregular until *1 the masters and the path p 157* the soul suddenly realizes the
+- p. 286 (scan 342): edition `texts`, retyped `tests` — in the indian scriptures certain *texts* which seem to approach the
+- p. 292 (scan 348): edition `fully`, retyped `folly` — whole sentence would be needed *fully* to explain the latter it
+- p. 296 (scan 352): edition `beaconlights`, retyped `beacon lights` — from time immemorial been the *beaconlights* of liberty and the lodge
+- p. 297 (scan 353): edition `jade glasslike`, retyped `jadeglasslike` — kind of obsidian or possibly *jade glasslike* not black but dark blue
+- p. 298 (scan 354): edition `box`, retyped `bog` — it was a rather clumsylooking *box* of blue earthenware but it
+- p. 300 (scan 356): edition `—`, retyped `85 1` — be guided by his wisdom *^* all may our work be
+- p. 302 (scan 358): edition `r w`, retyped `rw` — lights in that way the *r w* m said the circle is
+- p. 304 (scan 360): edition `medi val`, retyped `mediaeval` — like the twohandled lovingcup of *medi val* times these vessels were treated
+- p. 308 (scan 364): edition `s`, retyped `st` — the archangel whom we call *s* michael the children then brought
+- p. 310 (scan 366): edition `skilfully`, retyped `skillfully` — emerged but so gradually so *skilfully* that it was scarcely possible
+- p. 311 (scan 367): edition `—`, retyped `901` — words in gradually swelling chorus *^* as their chant ceased the
+- p. 312 (scan 368): edition `anthemwise`, retyped `anthem wise` — in him this was reechoed *anthemwise* and finally culminated in a
+- p. 313 (scan 369): edition `r w`, retyped `rw` — lower worlds r w m *r w* m w s w why
+- p. 313 (scan 369): edition `r w`, retyped `rw` — our sake r w m *r w* m how for our sake
+- p. 313 (scan 369): edition `r w`, retyped `rw` — not be r w m *r w* m w s w are
+- p. 313 (scan 369): edition `r w`, retyped `rw` — the hidden light in others *r w* m w s w why
+- p. 316 (scan 372): edition `s`, retyped `st` — on the church festival of *s* michael and all angels it
+- p. 316 (scan 372): edition `one such occasion`, retyped `often there` — than is commonly the case *one such occasion* is this special day of
+- p. 316 (scan 372): edition `this special day`, retyped `an astronomical basis for the phenomenon as in the case` — case one such occasion is *this special day* of the angels and each
+- p. 321 (scan 377): edition `—`, retyped `figure 16 fro i` — in his incarnation as pythagoras *^* again the angels wove their
+- p. 324 (scan 382): edition `s`, retyped `st` — the festival the festival of *s* michael and all angels on
+- p. 324 (scan 382): edition `many`, retyped `wavy` — it and i also once *many* years previously heard a reference
+- p. 325 (scan 383): edition `—`, retyped `chapter xi 95 1 closing the lodge` — one of the adept brotherhood *^* the greetings just as at
+- p. 327 (scan 385): edition `goodfellowship`, retyped `good fellowship` — the most part centred upon *goodfellowship* and banqueting the astral counterpart
+- p. 331 (scan 389): edition `16 fig 16`, retyped `17 figure 17` — star results as in fig *16 fig 16* and as the mantra is
+- p. 336 (scan 394): edition `he`, retyped `be` — in rotation each decreeing as *he* does so that the quality
+
+## Longer passages (43)
+
+Runs of more than a dozen words: passages the 1928 edition added, dropped or moved.
+
+- p. v: 0 words in the edition, 23 in the retyped text, after “”: edition `…`, retyped `the hidden life in freemasonry by c w leadbeater 33 the theosophical publishing …`
+- p. xii: 0 words in the edition, 69 in the retyped text, after “wrote some years ago i”: edition `…`, retyped `should like strongly to recommend for the perusal of my brn of the craft two boo…`
+- p. 1: 0 words in the edition, 533 in the retyped text, after “been possible c w l”: edition `…`, retyped `second edition in this second edition a few trifling corrections have been made …`
+- p. 2: 0 words in the edition, 31 in the retyped text, after “to some of my readers”: edition `…`, retyped `those who wish to learn more about this most fascinating subject should read rei…`
+- p. 2: 32 words in the edition, 0 in the retyped text, after “the mysteries of egypt i”: edition `1 those who wish to learn more about this most fascinating subject should read r…`, retyped `…`
+- p. 5: 20 words in the edition, 0 in the retyped text, after “asked who he was he”: edition `1 churchward the arcana of freemasonry p 43 2 ibid p 44 3 ibid p 121 4 ibid p 47…`, retyped `…`
+- p. 25: 0 words in the edition, 18 in the retyped text, after “due effect of the sacrament”: edition `…`, retyped `see no 26 of the thirtynine articles of the church of england in the book of com…`
+- p. 25: 0 words in the edition, 19 in the retyped text, after “ceremonies the result is achieved”: edition `…`, retyped `see the canons and decrees of the council of trent by t waterworth p 55 session …`
+- p. 25: 39 words in the edition, 0 in the retyped text, after “done quite mechanically but the”: edition `1 see no 26 of the thirtynine articles of the church of england in the book of c…`, retyped `…`
+- p. 40: 1 words in the edition, 49 in the retyped text, after “it seems to have been”: edition `conveyed…`, retyped `other infiltrations numa pompilius the second king of rome who founded the roman…`
+- p. 43: 0 words in the edition, 75 in the retyped text, after “potent radiation of brotherly love”: edition `…`, retyped `to us also as to the ancient egyptians the lodge should be holy ground consecrat…`
+- p. 55: 0 words in the edition, 18 in the retyped text, after “painted to resemble these stones”: edition `…`, retyped `plate iv l k ionk 1 1 corinthian fl n it t hi 1hki i i ol i'mns…`
+- p. 61: 0 words in the edition, 19 in the retyped text, after “t for the physical body”: edition `…`, retyped `for a fuller study of these principles from this point of view see professor woo…`
+- p. 61: 20 words in the edition, 0 in the retyped text, after “their pedestals stand for the”: edition `1 for a fuller study of these principles from this point of view see professor w…`, retyped `…`
+- p. 63: 0 words in the edition, 78 in the retyped text, after “as in the following diagram”: edition `…`, retyped `diagram 1 goo the father gob the son god tub holy ghost the blazing star r w m 8…`
+- p. 78: 0 words in the edition, 34 in the retyped text, after “a m m cannot err”: edition `…`, retyped `also the pillars were used in the teaching of the priests to illustrate the grea…`
+- p. 96: 0 words in the edition, 20 in the retyped text, after “also stood for the deity”: edition `…`, retyped `fig 9 is reproduced with permission from an illustration in the palace of minos …`
+- p. 96: 21 words in the edition, 0 in the retyped text, after “the first labyrinth was constructed”: edition `1 fig 9 is reproduced with permission from an illustration in the palace of mino…`, retyped `…`
+- p. 100: 0 words in the edition, 100 in the retyped text, after “presides over all three representations”: edition `…`, retyped `this figure called the tau has another very important meaning for the upright li…`
+- p. 109: 0 words in the edition, 123 in the retyped text, after “over the waters of space”: edition `…`, retyped `a further point in the symbology is that the cross contains within itself the sq…`
+- p. 114: 16 words in the edition, 4 in the retyped text, after “heavenly man of the future”: edition `fig 10 fig 11 figure 11 illustrates the measurements of m jomard mentioned on pa…`, retyped `chapter iv preliminary ceremonies…`
+- p. 115: 0 words in the edition, 147 in the retyped text, after “been inserted for their use”: edition `…`, retyped `the supreme council of universal comasonry has with the utmost liberality and th…`
+- p. 132: 13 words in the edition, 0 in the retyped text, after “who by means of a”: edition `1 see the chaplain's and organist's work by the rev j t lawrence…`, retyped `…`
+- p. 139: 0 words in the edition, 18 in the retyped text, after “as parallel to our own”: edition `…`, retyped `see plate the evolution of life in the hidden side of things vol i p 116 1st edi…`
+- p. 140: 42 words in the edition, 0 in the retyped text, after “higher level than our own”: edition `those however are only the lowest members of the angelic kingdom next below them…`, retyped `…`
+- p. 141: 0 words in the edition, 41 in the retyped text, after “visible and invisible chapter vi”: edition `…`, retyped `those however are only the lowest members of the angelic kingdom next below them…`
+- p. 155: 0 words in the edition, 247 in the retyped text, after “clairvoyance may easily see them”: edition `…`, retyped `in the etheric double where they show themselves as saucerlike depressions or vo…`
+- p. 165: 0 words in the edition, 99 in the retyped text, after “his own planes nor has”: edition `…`, retyped `figure 13 1 1 principles op man ofptceks i ttic spiritual will atma nirvanic or …`
+- p. 182: 0 words in the edition, 22 in the retyped text, after “shown in the following diagram”: edition `…`, retyped `diagram x masonry th church 1 e a subdeacon 2 f c 1 deacon 3 m m priest 4 i m bi…`
+- p. 190: 0 words in the edition, 275 in the retyped text, after “in turn puts before him”: edition `…`, retyped `the outer ceremony confers certain powers and opens up certain possibilities but…`
+- p. 200: 0 words in the edition, 117 in the retyped text, after “of masonry shines upon him”: edition `…`, retyped `this emblem of the c t has also been considered to typify the psychic umbilical …`
+- p. 211: 0 words in the edition, 247 in the retyped text, after “astral world first he turns”: edition `…`, retyped `to the north and makes a suitable offering to the earthelementals and then to th…`
+- p. 240: 0 words in the edition, 43 in the retyped text, after “the supreme mystery at eleusis”: edition `…`, retyped `indicating to him at the same time the universality of evolution and the indestr…`
+- p. 241: 0 words in the edition, 91 in the retyped text, after “is spoken of as kamamanas”: edition `…`, retyped `bro wilmshurst remarks this the p w is meant to be descriptive of the candidate …`
+- p. 268: 14 words in the edition, 0 in the retyped text, after “which shall be rather than”: edition `1 the m m s book by bro j s m ward p 22…`, retyped `…`
+- p. 273: 0 words in the edition, 217 in the retyped text, after “him to respond to it”: edition `…`, retyped `in this case as so often in others bro wilmshurst gives us a beautiful mystical …`
+- p. 282: 0 words in the edition, 52 in the retyped text, after “equal to the greek hermes”: edition `…`, retyped `bro wilmshurst also regards the name hiram as identical with hermes and thinks t…`
+- p. 283: 0 words in the edition, 526 in the retyped text, after “who giveth us the victory”: edition `…`, retyped `in the exoteric religion of egypt two prominent features were the mourning for t…`
+- p. 290: 0 words in the edition, 9781 in the retyped text, after “is likely to decipher it”: edition `…`, retyped `chapter ix the higher degrees the majority of masculine freemasons hold that the…`
+- p. 292: 0 words in the edition, 124 in the retyped text, after “fully to explain the latter”: edition `…`, retyped `love and wisdom strength the power to discover and appreciate beauty discernment…`
+- p. 316: 1 words in the edition, 82 in the retyped text, after “this special day of the”: edition `angels…`, retyped `festivals of the two st johns who are said to be the patron saints of freemasonr…`
+- p. 323: 0 words in the edition, 99 in the retyped text, after “upon which the angels stood”: edition `…`, retyped `representing the central plane a bird's eye view of this form is attempted in fi…`
+- p. 330: 0 words in the edition, 311 in the retyped text, after “brothers equal in their work”: edition `…`, retyped `i will quote here an account of a very beautiful and most instructive vision whi…`

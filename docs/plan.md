@@ -31,8 +31,8 @@ with Time and Stout & Allied Families.
   patches for the figures and plates, and Google's invisible OCR text.
 - The retyped Archive text (in `original/`) is kept only as a third reading to settle doubtful words.
 - Rights: published 1926 (the second edition 1928), so public domain in the US. Leadbeater died in 1934 and Annie Besant in 1933, so the text is
-  also public domain wherever copyright lasts the author's life plus 70 years. Check whether the plates name an
-  artist. The README says "public domain".
+  also public domain wherever copyright lasts the author's life plus 70 years. The plates name no artist; the
+  preface thanks the Rev. E. Warner and Mrs. M. R. St. John for drawing the illustrations (dates unknown).
 
 ## 2. Layout (as in Tertium Organum)
 - `original/`: the scan PDF, the retyped Archive text, the ScanRead.AI OCR with `<!-- Page N -->` markers, and page
@@ -134,3 +134,15 @@ with Time and Stout & Allied Families.
 9. ~~The Kindle and the library~~: "C. W. Leadbeater - The Hidden Life in Freemasonry (Reader's Edition).epub" in
    `My Library/Spirituality`, with the other Reader's Editions, on the Mac and on the Kindle (22 Dec 2026; both the
    same bytes as the v1.0 release).
+10. Reader's Edition 1.1 (22 Dec 2026). `compare_retyped.py`: the edition against the retyped text, word by word; a
+    difference where Google or Vision has the retyped word is checked (`proofreading/retyped.md`, at zero, in the
+    GitHub check), the rest read through (1928 changes, slips in the retyped text). Found: *Freemasoury*, *Timxus*,
+    *archaeological*, two printer's sheet numbers in the text (32 on p. 249, 42 on p. 329), and p. 313 (two lines
+    read twice, a line left out). The worklist had skipped stretches where the edition and a reading differ in their
+    number of words; it now counts them, which found the same page. Paragraphs split at a page that ends in a full
+    stop or a closing quote are joined when the next page starts in lower case, and across a table as across a
+    figure. Verse (pp. 92, 93, 197, 256) is set line by line, in small type. Small capitals: the first word of each
+    chapter (two the OCR set in lower case), the Foreword's signature, "O Lord" (p. 305); the Preface's signature,
+    "C. W. L.", which the OCR lost, is put back. Plates I, II, V, VII and XI, printed sideways, are turned upright.
+    The plates are not signed: the preface thanks the Rev. E. Warner and Mrs. M. R. St. John for the drawings
+    (README and note on the text).

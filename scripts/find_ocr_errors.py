@@ -69,6 +69,7 @@ def edition_pages():
         x = re.sub(r'<div class="chapter-header">.*?</div>', "", x, flags=re.S)
         x = re.sub(r'<p class="(readers-note|az-bar)[^"]*">.*?</p>', "", x, flags=re.S)
         x = re.sub(r'<div class="plate".*?</div>', "", x, flags=re.S)          # printed on the plate's own leaf
+        x = re.sub(r'<div class="table-wrap">.*?</div>', "", x, flags=re.S)    # the tables: checked by hand (TABLES)
         x = re.sub(r'<h2 class="idx-letter"[^>]*>(<span class="pb"[^>]*></span>)*[^<]*</h2>',
                    lambda m: m.group(1) or "", x)
         # footnotes go back to the page they are printed on
@@ -143,17 +144,22 @@ def reading(kind, pdf):
 
 
 def align(ed, rd):
-    """For each edition word: the reading's word at that place, "" if the reading has none, None if unclear.
-    Also the words the reading has before each edition word that the edition lacks."""
+    """For each edition word: the reading's word at that place, or "" if the reading has none there. Also the words the reading has before each edition word that the edition lacks."""
     mapped = [None] * len(ed)
     inserted = defaultdict(list)
     for op, i1, i2, j1, j2 in SequenceMatcher(None, ed, rd, autojunk=False).get_opcodes():
         if op == "equal" or (op == "replace" and i2 - i1 == j2 - j1):
             for k in range(i2 - i1):
                 mapped[i1 + k] = rd[j1 + k]
-        elif op == "delete":
+        elif op == "replace" and "".join(ed[i1:i2]) == "".join(rd[j1:j2]):
+            for k in range(i1, i2):                   # the same letters, split differently ("live—a" read "live-a")
+                mapped[k] = ed[k]
+        elif op == "delete" or op == "replace":
+            # a stretch with more or fewer words than the reading has: not found there, and the reading's words
+            # missing (a line read twice or dropped shows up only this way)
             for k in range(i1, i2):
                 mapped[k] = ""
+            inserted[i1] += rd[j1:j2] if op == "replace" else []
         elif op == "insert":
             inserted[i1] += rd[j1:j2]
     return mapped, inserted
@@ -177,7 +183,7 @@ OLDSTYLE = str.maketrans("ilo", "110")
 # are not listed.
 CONTINUED = set()
 # Tables, which the readings take column by column; checked by hand against the scan.
-TABLES = {102, 218, 348, 349}
+TABLES = {102, 218, 236, 348, 349}
 # The faded pages are set from the 1928 text read against the scan by hand: the readings of them are garbled.
 BODY_PAGES = sorted(p for p in BOOK_PAGES if p not in FADED_PAGES and p not in INDEX_PAGES)
 

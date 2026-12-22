@@ -31,8 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 NAME = "The Hidden Life in Freemasonry"                      # build/NAME.epub
 ASSET = "The.Hidden.Life.in.Freemasonry"                    # the file names on the release
-STEPS = ["find_ocr_errors.py"]                      # scripts that write committed files, run after the EPUB is built
-WORKLISTS = ["proofreading/worklist.md"]              # proofreading lists that must be at zero
+STEPS = ["find_ocr_errors.py", "compare_retyped.py"]                      # scripts that write committed files, run after the EPUB is built
+WORKLISTS = ["proofreading/worklist.md", "proofreading/retyped.md"]              # proofreading lists that must be at zero
 EXTRA = []                      # further build files attached to the release, by extension
 
 

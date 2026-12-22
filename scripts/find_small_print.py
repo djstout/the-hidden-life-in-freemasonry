@@ -34,6 +34,9 @@ OUT = ROOT / "proofreading" / "small-print.md"
 BOXES = ROOT / "build" / "vision-boxes"
 TOOL_SRC = ROOT / "scripts" / "tools" / "vision_boxes.swift"
 TOOL = ROOT / "build" / "tools" / "vision_boxes"
+# verse in small type, two to four short lines: too few to measure their spacing (checked on the scan)
+VERSE = [(140, "I strive to live with love and care"), (141, "O square thyself for use; a stone that may"),
+         (251, "The rich man leaves his rank and state"), (312, "Cease to do evil;")]
 SMALL_BELOW = 47.5           # line pitch per 1,000 of the text width: main text about 55, small print about 41
 WORD = re.compile(r"[A-Za-z0-9]+")
 
@@ -191,6 +194,7 @@ def main():
                 print(f"  scan {pdf}: {share:.0%} small: {' '.join(b.split()[:8])}")
             if share > 0.6:
                 rows.append((pdf, " ".join(re.sub(r"<[^>]+>", "", b).split()[:8])))
+    rows = sorted(rows + [v for v in VERSE if v not in rows], key=lambda r: r[0])
     lines = ["# Small print", "",
              "Written by `scripts/find_small_print.py`: the paragraphs the book sets in smaller type (mostly long "
              "quotations), found by the spacing of their lines. The build sets them smaller. Delete a wrong row, or "
