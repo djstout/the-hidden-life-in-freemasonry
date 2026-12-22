@@ -145,4 +145,4 @@ with Time and Stout & Allied Families.
     chapter (two the OCR set in lower case), the Foreword's signature, "O Lord" (p. 305); the Preface's signature,
     "C. W. L.", which the OCR lost, is put back. Plates I, II, V, VII and XI, printed sideways, are turned upright.
     The plates are not signed: the preface thanks the Rev. E. Warner and Mrs. M. R. St. John for the drawings
-    (README and note on the text).
+    (README and note on the text). Released as v1.1 (EPUB, PDF of 309 pages); the library and the Kindle have it.
