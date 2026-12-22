@@ -1,6 +1,6 @@
 # Plan: The Hidden Life in Freemasonry — Reader's Edition
 
-Folder: `~/Projects/The Hidden Life in Freemasonry`. Modelled on Tertium Organum, which is modelled on An Experiment
+Folder: `~/Projects/Readers Editions/The Hidden Life in Freemasonry`. Modelled on Tertium Organum, which is modelled on An Experiment
 with Time and Stout & Allied Families.
 
 ## Decisions
