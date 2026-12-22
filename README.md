@@ -29,14 +29,14 @@ added, marked, so you can read it comfortably on a phone or e-reader, or print i
 
 ### The Reader's Edition
 
-| | |
+| File | Description |
 |---|---|
 | [**EPUB**](https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Kobo, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: footnotes pop up, and the contents, plates and index are a tap away. |
 | [**PDF**](https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.pdf) | For a computer, or for printing: 346 pages at 6 × 9 inches, with every link working. |
 
 ### The original book
 
-| | |
+| File | Description |
 |---|---|
 | [**PDF**](original/The%20Hidden%20Life%20in%20Freemasonry%20(1926)%20-%20scan.pdf) | The 1926 edition as scanned, page by page, plates included. Use it to check anything in this edition. |
 
