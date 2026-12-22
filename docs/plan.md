@@ -131,4 +131,6 @@ with Time and Stout & Allied Families.
    any such). Two readings kept as printed are in `proofreading/book-errors.md`.
 8. ~~README, cover, build_pdf.py, make_release.py, GitHub Actions~~. Repository created (djstout/the-hidden-life-in-freemasonry,
    public, 22 Dec 2026); the GitHub check passes; Reader's Edition 1.0 released as v1.0 (EPUB, PDF of 308 pages).
-9. The Kindle and the library (Nonfiction or Esoteric, as the others).
+9. ~~The Kindle and the library~~: "C. W. Leadbeater - The Hidden Life in Freemasonry (Reader's Edition).epub" in
+   `My Library/Spirituality`, with the other Reader's Editions, on the Mac and on the Kindle (22 Dec 2026; both the
+   same bytes as the v1.0 release).
