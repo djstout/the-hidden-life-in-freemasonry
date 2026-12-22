@@ -1,0 +1,5 @@
+0.75	0	-eane
+0.82	1	PlAre
+0.80	1	VIT
+0.76	2	THE
+0.60	2	CHAPITER

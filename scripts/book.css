@@ -1,0 +1,629 @@
+/* Reader's Edition stylesheet: KOReader (CREngine), Kindle, Apple Books and phones. Shared with the other Reader's Editions. */
+body {
+  margin: 0;
+  padding: 0 0.2em;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+a {
+  color: #1b355c;
+  text-decoration: underline;
+}
+
+/* Title Page (fits cleanly on 1 Kindle screen) */
+.title-page {
+  text-align: center;
+  margin: 12% 0 0 0;
+  padding: 0;
+}
+.title-page p, .title-page h1 {
+  text-align: center;
+  text-indent: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+.edition-tag {
+  font-size: 0.78em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8b6324;
+  margin: 0 0 1.2em 0;
+}
+.book-title {
+  font-size: 1.9em;
+  line-height: 1.22;
+  color: #1b355c;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.6em 0;
+}
+.ornament-rule {
+  border: none;
+  border-top: 2px solid #8b6324;
+  width: 28%;
+  margin: 1.1em auto;
+}
+.book-by {
+  font-style: italic;
+  font-size: 0.9em;
+  margin: 0.8em 0 0.4em 0;
+}
+.book-author {
+  font-size: 1.15em;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: #1b355c;
+  margin: 0.15em 0;
+}
+.book-and {
+  font-style: italic;
+  font-size: 0.86em;
+  margin: 0.15em 0;
+}
+.book-author-sub {
+  font-size: 0.78em;
+  line-height: 1.45;
+  margin: 0.9em auto 2em;
+}
+.colophon-small {
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  color: #8b6324;
+  margin-top: 2.2em;
+}
+
+/* Frontispiece & Epigraphs Pages */
+.frontispiece-page {
+  margin-top: 4%;
+  text-align: center;
+}
+.epigraph-page {
+  margin: 8% 0.4em 0 0.4em;
+}
+.epigraph {
+  border-left: 2px solid #8b6324;
+  padding: 0.15em 0 0.15em 0.9em;
+  margin: 0 0 1.4em 0;
+}
+.epigraph p {
+  text-indent: 0;
+  text-align: left;
+  font-size: 0.92em;
+  line-height: 1.5;
+  margin: 0 0 0.35em 0;
+}
+.epigraph p.epigraph-attr {
+  text-align: right;
+  font-size: 0.86em;
+  color: #1b355c;
+  margin: 0;
+}
+.section-rule {
+  border: none;
+  border-top: 1px solid #c9bea8;
+  width: 36%;
+  margin: 1.8em auto;
+}
+.colophon {
+  font-size: 0.84em;
+  line-height: 1.5;
+}
+.colophon p {
+  text-indent: 0;
+}
+.colophon-imprint {
+  text-align: center;
+  margin: 0 0 1.2em 0;
+}
+.colophon-note {
+  text-align: left;
+  margin: 0;
+}
+
+/* Clean, Scannable In-Book TOC (CREngine-safe, zero flexbox!) */
+h2.toc-group {
+  font-size: 0.84em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8b6324;
+  margin: 1.2em 0 0.45em 0;
+  border-bottom: 1px solid #c9bea8;
+  padding-bottom: 0.2em;
+  text-align: left;
+  page-break-after: avoid;
+}
+ul.toc-list {
+  list-style: none;
+  margin: 0 0 0.8em 0;
+  padding: 0;
+}
+ul.toc-list li {
+  margin: 0.42em 0;
+  padding: 0.08em 0;
+  line-height: 1.38;
+  text-align: left;
+}
+ul.toc-list a {
+  color: #1b355c;
+  text-decoration: none;
+}
+.toc-pg {
+  font-size: 0.84em;
+  font-style: italic;
+  color: #8b6324;
+}
+
+/* Chapter Openers (proven Kindle Colorsoft / KOReader style) */
+.chapter-header {
+  text-align: center;
+  margin: 1.6em 0 1.5em 0;
+  page-break-after: avoid;
+}
+.chapter-kicker {
+  font-size: 0.76em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8b6324;
+  margin: 0 0 0.65em 0;
+  text-indent: 0;
+  text-align: center;
+}
+.chapter-header h1 {
+  font-size: 1.55em;
+  line-height: 1.24;
+  color: #1b355c;
+  margin: 0 0 0.4em 0;
+  padding: 0.45em 0;
+  border-top: 3px double #8b6324;
+  border-bottom: 3px double #8b6324;
+  font-weight: bold;
+  text-align: center;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+.chapter-subtitle {
+  font-size: 0.9em;
+  font-style: italic;
+  margin: 0.35em 0 0 0;
+  text-align: center;
+  text-indent: 0;
+}
+.chapter-fleuron {
+  font-size: 1.15em;
+  line-height: 1;
+  color: #8b6324;
+  margin: 0.45em 0 0 0;
+  text-align: center;
+  text-indent: 0;
+}
+
+/* Refined Title-Case Section Headings */
+h2.section-heading {
+  font-size: 1.08em;
+  font-weight: bold;
+  color: #1b355c;
+  text-align: left;
+  margin: 1.45em 0 0.45em 0;
+  line-height: 1.3;
+  page-break-after: avoid;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* Clean Classic Book Prose */
+p {
+  margin: 0 0 0.22em 0;
+  text-indent: 1.25em;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  orphans: 2;
+  widows: 2;
+}
+p.first {
+  text-indent: 0;
+}
+p.signature {
+  text-indent: 0;
+  text-align: right;
+  font-style: italic;
+  color: #1b355c;
+  margin: 0.8em 0 1em 0;
+}
+p.scene-break {
+  text-indent: 0;
+  text-align: center;
+  color: #8b6324;
+  font-size: 0.88em;
+  margin: 1.1em 0;
+}
+
+/* Illustrations / Plates (CREngine-safe, zero vh!) */
+div.figure {
+  text-align: center;
+  margin: 1.25em 0;
+  padding: 0.3em 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+p.figure-img {
+  text-indent: 0;
+  text-align: center;
+  margin: 0 0 0.45em 0;
+}
+p.figure-img img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #c9bea8;
+}
+p.figure-title {
+  text-indent: 0;
+  text-align: center;
+  font-size: 0.88em;
+  font-weight: bold;
+  font-style: italic;
+  color: #1b355c;
+  margin: 0 0 0.2em 0;
+  line-height: 1.35;
+}
+p.figure-caption {
+  text-indent: 0;
+  text-align: center;
+  font-size: 0.82em;
+  line-height: 1.4;
+  margin: 0;
+}
+/* Figures at their printed size: side by side in a row, or at the right of the text, which runs round them */
+div.figure-row {
+  text-align: center;
+  margin: 1.25em 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+div.figure.row {
+  display: inline-block;
+  vertical-align: bottom;
+  min-width: 7em;
+  margin: 0 3%;
+  padding: 0;
+}
+div.figure.float {
+  float: right;
+  min-width: 8em;
+  margin: 0.3em 0 0.5em 1em;
+  padding: 0;
+}
+div.figure.row p.figure-img img,
+div.figure.float p.figure-img img {
+  width: 100%;
+  border: none;
+}
+
+/* Footnotes */
+a.fn-ref {
+  font-size: 0.72em;
+  vertical-align: super;
+  line-height: 0;
+  text-decoration: none;
+  color: #1b355c;
+  font-weight: bold;
+  padding: 0 0.14em;
+}
+section.footnotes {
+  margin-top: 2em;
+  padding-top: 0.9em;
+  border-top: 1px solid #c9bea8;
+  font-size: 0.88em;
+  line-height: 1.45;
+  text-align: left;
+}
+h2.footnotes-heading {
+  font-size: 0.86em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8b6324;
+  margin: 0 0 0.7em 0;
+  page-break-after: avoid;
+}
+aside.footnote {
+  margin: 0 0 0.7em 0;
+  padding-left: 0.65em;
+  border-left: 2px solid #c9bea8;
+}
+aside.footnote p {
+  text-indent: 0;
+  text-align: left;
+  margin: 0 0 0.35em 0;
+}
+.fn-num {
+  font-weight: bold;
+  color: #1b355c;
+}
+a.fn-back {
+  text-decoration: none;
+  color: #8b6324;
+  margin-left: 0.25em;
+}
+
+/* Thumb-friendly Interactive A–Z Index */
+.az-bar {
+  text-align: center;
+  font-size: 0.95em;
+  line-height: 2.1;
+  margin: 0.4em 0 1em 0;
+  padding: 0.45em 0.25em;
+  border-top: 1px solid #c9bea8;
+  border-bottom: 1px solid #c9bea8;
+}
+.az-bar a {
+  color: #1b355c;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 0.12em 0.3em;
+  display: inline-block;
+}
+h2.idx-letter {
+  font-size: 1.15em;
+  font-weight: bold;
+  color: #1b355c;
+  margin: 1em 0 0.3em 0;
+  padding-bottom: 0.15em;
+  border-bottom: 2px solid #8b6324;
+  text-align: left;
+  page-break-after: avoid;
+}
+p.idx-entry {
+  margin: 0.22em 0;
+  padding: 0.08em 0 0.22em 0;
+  border-bottom: 1px solid #d8dde4;
+  font-size: 0.9em;
+  line-height: 1.55;
+  text-indent: 0;
+  text-align: left;
+}
+a.idx-link, a.xref {
+  color: #1b355c;
+  text-decoration: underline;
+  padding: 0.05em 0.1em;
+}
+span.pb {
+  display: inline;
+}
+
+/* An Experiment with Time */
+.sc, .run-in {
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+.run-in {
+  font-weight: normal;
+}
+p.idx-sub {
+  padding-left: 1.4em;
+}
+p.readers-note {
+  font-size: 0.9em;
+  font-style: italic;
+}
+p.press-source {
+  text-indent: 0;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  color: #1b355c;
+  margin: 1.2em 0 0.25em 0;
+  page-break-after: avoid;
+}
+blockquote.press {
+  margin: 0 0 0.5em 1em;
+  font-size: 0.95em;
+}
+.fn-page {
+  font-size: 0.85em;
+  color: #8b6324;
+  white-space: nowrap;
+}
+div.cover {
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+div.cover img {
+  max-width: 100%;
+  height: auto;
+}
+.colophon-note {
+  font-size: 0.78em;
+  text-indent: 0;
+  margin-top: 1.4em;
+}
+
+p.idx-pb {
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+  line-height: 0;
+}
+
+/* The passages the book sets in smaller type: mostly long quotations */
+p.small-print {
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+/* Tertium Organum */
+.book-subtitle {
+  text-indent: 0;
+  font-style: italic;
+  font-size: 0.95em;
+  line-height: 1.4;
+  margin: 0.4em 0 0.8em 0;
+}
+p.chapter-summary {
+  text-indent: 0;
+  text-align: justify;
+  font-size: 0.86em;
+  line-height: 1.45;
+  font-style: italic;
+  margin: 0 0.6em 1.4em 0.6em;
+}
+p.display {
+  text-indent: 0;
+  text-align: center;
+  font-style: italic;
+  margin: 0.5em 0;
+}
+p.display.roman {
+  font-style: normal;
+}
+p.cont {
+  text-indent: 0;
+}
+h3.subheading {
+  font-size: 0.95em;
+  font-weight: bold;
+  text-align: left;
+  margin: 1em 0 0.5em 0;
+  page-break-after: avoid;
+}
+div.signature {
+  margin: 1em 0;
+}
+div.signature p {
+  text-indent: 0;
+  text-align: right;
+  margin: 0;
+}
+div.signature p:first-child {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+p.toc-summary {
+  text-indent: 0;
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: #555;
+  margin: 0.15em 0 0 0;
+}
+div.table-wrap {
+  margin: 1em 0;
+  overflow-x: auto;
+}
+table.book-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.86em;
+  line-height: 1.35;
+}
+table.book-table td, table.book-table th {
+  border: 1px solid #c9bea8;
+  padding: 0.3em 0.45em;
+  vertical-align: top;
+  text-align: left;
+}
+dl.four-forms {
+  margin: 0 0 1.2em 0;
+}
+dl.four-forms dt {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: #8b6324;
+  margin: 0.7em 0 0.1em 0;
+  page-break-after: avoid;
+}
+dl.four-forms dd {
+  margin: 0 0 0 0.8em;
+  line-height: 1.45;
+}
+
+/* The Table of the Four Forms, turned on its side: a row for each of the book's ten headings, a column per form */
+div.four-forms-wrap {
+  margin: 1em 0 1.5em 0;
+}
+table.four-forms {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.72em;
+  line-height: 1.3;
+}
+table.four-forms th,
+table.four-forms td {
+  border: 1px solid #8a8070;
+  padding: 0.3em 0.35em;
+  vertical-align: top;
+  text-align: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+table.four-forms thead th {
+  font-variant: small-caps;
+  text-align: center;
+  font-weight: bold;
+}
+table.four-forms tbody th {
+  font-variant: small-caps;
+  font-weight: bold;
+  width: 17%;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* The plates: each on its own page, as in the book, the image as large as the screen allows */
+div.plate {
+  text-align: center;
+  margin: 1.5em 0;
+  page-break-before: always;
+  page-break-after: always;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+div.plate p.figure-img img {
+  max-width: 100%;
+  height: auto;
+}
+p.plate-title {
+  text-indent: 0;
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  font-size: 0.88em;
+  margin: 0.1em 0 0 0;
+}
+div.figure {
+  margin-left: auto;
+  margin-right: auto;
+}
+div.figure p.figure-img img {
+  width: 100%;
+  border: none;
+}
+
+/* A division of a chapter, as "The Ceremony of the Holy Angels" in Chapter IX */
+h2.section-heading.division {
+  text-align: center;
+  font-variant: small-caps;
+  font-size: 1.2em;
+  letter-spacing: 0.05em;
+  margin: 2em 0 0.8em 0;
+  page-break-before: always;
+}
+
+/* The forty qualities of the Egyptian Grand Lodges (pp. 292-3): a list in two columns, as printed, without rules */
+table.book-table.qualities {
+  width: auto;
+  font-size: 0.86em;
+}
+table.qualities td {
+  border: none;
+  padding: 0.05em 0.5em 0.05em 0;
+}
+table.qualities td:first-child {
+  text-align: right;
+  white-space: nowrap;
+}
+table.qualities td.brace {
+  vertical-align: middle;
+  border-left: 1px solid #8a8070;
+  padding-left: 0.6em;
+}

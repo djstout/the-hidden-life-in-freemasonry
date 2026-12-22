@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+build/*.tmp.epub
+
+# Page images rendered from the scan at 600 dpi by scripts/render_pages.py (over 200 MB): remade on demand
+original/*page images/
+
+# The typeset PDF, rebuilt from the EPUB and attached to releases
+build/*.pdf
+
+# Compiled Apple Vision helpers and Vision's line boxes, remade by the scripts that need them
+build/tools/
+build/vision-boxes/
