@@ -129,4 +129,6 @@ with Time and Stout & Allied Families.
    ×12, ashlars ×4, tyling ×2, nowhither, transmuted, felicitous, assistant-angels, *īdā nādī*), a reader's pencil
    note at the foot of p. 38, a line read twice (p. 313), a footnote also given as text (p. 140; the build now drops
    any such). Two readings kept as printed are in `proofreading/book-errors.md`.
-8. README, cover, build_pdf.py, make_release.py, GitHub Actions. Ask before creating the repository.
+8. ~~README, cover, build_pdf.py, make_release.py, GitHub Actions~~. Repository created (djstout/the-hidden-life-in-freemasonry,
+   public, 22 Dec 2026); the GitHub check passes; Reader's Edition 1.0 released as v1.0 (EPUB, PDF of 308 pages).
+9. The Kindle and the library (Nonfiction or Esoteric, as the others).
