@@ -158,3 +158,4 @@ with Time and Stout & Allied Families.
     the span); `compare_retyped.py` keeps them and never counts an added word as one to check. Kept as the
     transcription has it: "in the hands of the Bros. alone" in chapter IX, though "he" follows. Not found to be additions: Diagram 1, Fig. 13,
     Diagram X, p. 292's list, the notes to pp. 88 and 139.
+    Released as v1.2 (EPUB, PDF of 346 pages); the library and the Kindle have it (the same bytes as the release).
