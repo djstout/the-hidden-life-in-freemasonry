@@ -760,8 +760,8 @@ def figure(n, marks):
     if not (FIGURES / img).exists():
         MISSING.append(img)
         return f'<div class="figure" id="fig{n}">{marks}<p class="figure-caption"><span class="sc">Fig</span>. {n}</p></div>'
-    from PIL import Image
-    width = max(10, min(100, round(Image.open(FIGURES / img).width * 100 / MEASURE)))   # its printed size
+    pixels = int.from_bytes((FIGURES / img).read_bytes()[16:20], "big")      # the PNG's width, from its header
+    width = max(10, min(100, round(pixels * 100 / MEASURE)))                 # its printed size
     return (f'<div class="figure" id="fig{n}" style="width: {width}%">{marks}'
             f'<p class="figure-img"><img src="images/{img}" alt="{html.escape(FIG_ALT.get(n, f"Figure {n}"))}"/></p>'
             f'<p class="figure-caption"><span class="sc">Fig</span>. {n}</p></div>')
