@@ -97,14 +97,14 @@ CHAPTERS = [
         "The Opening of the Lodge", "The C . . .", "The Preparation", "The Internal Preparation", "Entering the Lodge",
         "The Seven S . . .", "The O . . .", "The Etheric Forces", "Hiram Abiff", "Death and Resurrection", "The Star",
         "The Raising of Humanity", "Fire, Sun and Moon", "The Villains", "The Inscription"]),
-    ("IX", "Two Wonderful Rituals", 346, [
+    ("X", "Two Wonderful Rituals", 346, [          # chapter IX of the first edition: X of the second
         "The Workings in Egypt", "The Form of the Temple of Amen-Ra", "The Building of the Temple of Amen-Ra",
         "The Unveiling of the Hidden Light", "The Offerings", "The Descent of Osiris",
         "The Distribution of the Sacrament", "The Re-union of Osiris", "The Shining of the Light",
         "The Pledge and the Blessing", "The Ceremony of the Holy Angels", "The Lodge and Officers",
         "The Triangle of Adepts", "The Arrival of the Angels", "The Building of the Temple of the Angels",
         "The Ceremony in the Temple", "The Effect of the Festival"]),
-    ("X", "Closing the Lodge", 383, ["The Greetings", "Preparation for Closing", "The Closing"]),
+    ("XI", "Closing the Lodge", 383, ["The Greetings", "Preparation for Closing", "The Closing"]),
 ]
 DIVISIONS = {"The Ceremony of the Holy Angels"}
 CHAPTER_STARTS = [(roman, pdf) for roman, _, pdf, _ in CHAPTERS]
@@ -391,6 +391,81 @@ def index_corrections():
     return out
 
 
+SECOND_EDITION = ROOT / "text" / "second-edition.md"
+ADD_IN, ADD_OUT = "\x10", "\x11"     # \x10 … \x11: words the second edition added
+NEW_NOTE, NEW_NOTE_OUT = "\x12", "\x13"   # \x12 n \x13: a note the second edition added, before it is numbered
+FIRST_IN, FIRST_OUT = "\x14", "\x15"     # \x10\x14 … \x15: after the mark, the first edition's words it replaces
+
+
+def second_edition():
+    """The second edition's additions, text/second-edition.md: [(scan page, old, new, remark)] and the text of its
+    new chapter."""
+    text = SECOND_EDITION.read_text(encoding="utf-8")
+    body, _, chapter = text.partition("\n# Chapter IX: The Higher Degrees\n")
+    entries = []
+    for m in re.finditer(r"^@ (\d+) ([^\n]+)\n(.*?)(?=^@ |^#|\Z)", body, re.S | re.M):
+        lines = m.group(3).rstrip("\n").split("\n")
+        new = "\n".join(l for l in lines if not l.startswith("% ")).strip("\n")
+        remark = " ".join(l[2:] for l in lines if l.startswith("% "))
+        entries.append((int(m.group(1)), m.group(2), new, remark))
+    return entries, chapter
+
+
+def md_italic(s):
+    return MD_ITALIC.sub(r"<i>\1</i>", s)
+
+
+def added_markup(s, notes):
+    """The additions file's marks as the build's: {+ +}, [^ ], *…*, > and | (see text/second-edition.md)."""
+    s = md_italic(s)
+
+    def note(m):
+        notes.append(ADD_IN + m.group(1) + ADD_OUT)
+        return NEW_NOTE + str(len(notes)) + NEW_NOTE_OUT
+    s = re.sub(r"\[\^(.+?)\]", note, s)
+    out = []
+    for para in s.split("\n\n"):
+        whole = re.fullmatch(r"\{\+(.*)\+\}", para, re.S)
+        if whole and "{+" not in whole.group(1):
+            t = whole.group(1)
+            small = t.startswith("> ")
+            t = t[2:] if small else t
+            if t.startswith("| "):
+                t = f" {VERSE_LINE} ".join(l[2:] for l in t.split("\n"))
+            out.append((SMALL if small else "") + ADD_IN + t + ADD_OUT)
+        else:
+            out.append(para.replace("{+", ADD_IN).replace("+}", ADD_OUT))
+    return "\n\n".join(out)
+
+
+def first_edition_words(old, new):
+    """The words of the first edition that an entry drops (a rewrite), or ""."""
+    kept = re.sub(ADD_IN + "[^" + ADD_OUT + "]*" + ADD_OUT, "", new)
+    a = 0
+    while a < min(len(old), len(kept)) and old[a] == kept[a]:
+        a += 1
+    b = 0
+    while b < min(len(old), len(kept)) - a and old[-1 - b] == kept[-1 - b]:
+        b += 1
+    replaced = old[a:len(old) - b].strip()
+    return replaced if len(re.findall(r"\w+", replaced)) > 1 else ""     # not a capital or a stop changed
+
+
+def renumber_notes(text, new_notes):
+    """Number a page's notes, its own and the second edition's, in the order of their markers."""
+    own = {int(n): t for n, t in re.findall(NOTE_IN + r"(\d)" + NOTE_OUT + r"= (.+?)(?=\n\n|\Z)", text, re.S)}
+    text = re.sub(r"\n*" + NOTE_IN + r"\d" + NOTE_OUT + r"= .+?(?=\n\n|\Z)", "", text, flags=re.S)
+    order = []
+
+    def mark(m):
+        order.append(own[int(m.group(2))] if m.group(1) == NOTE_IN else new_notes[int(m.group(2)) - 1])
+        return NOTE_IN + str(len(order)) + NOTE_OUT
+    text = re.sub("(" + NOTE_IN + "|" + NEW_NOTE + r")(\d+)(?:" + NOTE_OUT + "|" + NEW_NOTE_OUT + ")", mark, text)
+    if len(order) > 9:
+        sys.exit("a page with more than nine notes")
+    return text.rstrip() + "".join(f"\n\n{NOTE_IN}{k}{NOTE_OUT}= {t}" for k, t in enumerate(order, 1)) + "\n\n"
+
+
 def load_pages(italics=True):
     raw = OCR.read_text(encoding="utf-8")
     pages = {int(n): body for n, body in re.findall(r"<!-- Page (\d+) -->\n(.*?)(?=<!-- Page |\Z)", raw, re.S)}
@@ -423,6 +498,20 @@ def load_pages(italics=True):
             pages[pdf] = pages[pdf].rstrip() + f"\n\n{NOTE_IN}{n}{NOTE_OUT}= {t}\n\n"
     if italics:
         apply_italics(pages)
+    # the second edition's additions go in last, so that the lists above find the first edition's text as it was
+    new_notes = {}
+    for pdf, old, new, _ in second_edition()[0]:
+        n = pages[pdf].count(old)
+        if n != 1:
+            sys.exit(f"text/second-edition.md: {old!r} occurs {n} times on scan page {pdf}, not once")
+        new = added_markup(new, new_notes.setdefault(pdf, []))
+        replaced = first_edition_words(old, new)
+        if replaced:            # a rewrite: its span keeps the first edition's words, for the checks
+            new = new.replace(ADD_IN, ADD_IN + FIRST_IN + replaced + FIRST_OUT, 1)
+        pages[pdf] = pages[pdf].replace(old, new)
+    for pdf, notes in new_notes.items():
+        if notes:
+            pages[pdf] = renumber_notes(pages[pdf], notes)
     return pages
 
 
@@ -511,8 +600,8 @@ def double_quotes(s):
     for m in re.finditer(r' *["“”] *', s):
         before = s[:m.start()]
         after = s[m.end():m.end() + 1]
-        spaced_before = m.group().startswith(" ") or not before or before[-1] in "(—[\x04\x01" or before.endswith("<i>")
-        spaced_after = (m.group().endswith(" ") or not after or after in ".,;:!?)]—\x03" + NOTE_IN
+        spaced_before = m.group().startswith(" ") or not before or before[-1] in "(—[\x04\x01\x10" or before.endswith("<i>")
+        spaced_after = (m.group().endswith(" ") or not after or after in ".,;:!?)]—\x03\x11" + NOTE_IN
                         or s[m.end():].startswith("</i>"))
         if "“" in m.group() or "”" in m.group():        # curled already: keep it, and count it
             opening = "“" in m.group()
@@ -550,7 +639,7 @@ def typeset(s):
     s = double_quotes(s)
     s = re.sub(r"“\s+", "“", s)
     s = re.sub(r"\s+”", "”", s)
-    s = re.sub(r"(^|[\s(—\[“\x04\x01]|<i>)'", lambda m: m.group(1) + "‘", s)
+    s = re.sub(r"(^|[\s(—\[“\x04\x01\x10]|<i>)'", lambda m: m.group(1) + "‘", s)
     s = s.replace("'", "’")
     s = re.sub(r"‘\s+", "‘", s)
     s = re.sub(r"\s+’(?=[\s,.;:—”)]|$)", "’", s)
@@ -599,7 +688,7 @@ def pb(label):
 def runs_on(prev, text):
     """Does `text` continue the paragraph `prev`? When `prev` stops mid-sentence, or `text` starts in lower case
     (a page that ends with a full stop after an abbreviation, "the S.D.", or a closing quotation mark)."""
-    prev = re.sub(r"\x03[^\x04]*\x04|</?i>|\x05|" + NOTE_IN + r"\d" + NOTE_OUT, "", prev).rstrip()
+    prev = re.sub(r"\x03[^\x04]*\x04|</?i>|[\x05\x10\x11]|" + NOTE_IN + r"\d" + NOTE_OUT, "", prev).rstrip()
     if not prev or prev.upper() == prev:
         return False
     if re.match(r"(\x03[^\x04]*\x04)*[a-z]", text):
@@ -637,7 +726,7 @@ class Section:
         marks = "".join(self.pending)
         self.pending = []
         k = len(self.items) - 1
-        while k >= 0 and self.items[k][0] in ("fig", "plate", "table"):     # set in the text, or at the foot of the page
+        while k >= 0 and self.items[k][0] in ("fig", "newfig", "plate", "table"):     # set in the text, or at the foot of the page
             k -= 1
         last = self.items[k] if k >= 0 else None
         # a quotation in small print after a line of the main text ("And again;") starts a paragraph of its own
@@ -849,6 +938,9 @@ def render_items(sec, refs=None):
         if kind == "plate":
             out.append(plate(text, typeset(marks)))
             continue
+        if kind == "newfig":
+            out.append(new_figure(text, typeset(marks)))
+            continue
         if kind == "table":
             out.append(clean_table(text, typeset(marks)))
             continue
@@ -872,10 +964,35 @@ def render_items(sec, refs=None):
         t = re.sub(r"\bO LORD\b", 'O <span class="sc">Lord</span>', t)      # p. 305, in small capitals
         if first:
             t = after_marks(t, small_caps_opening)
-        cls = " ".join(c for c, on in (("first", first), ("small-print", small_type), ("verse", "<br/>" in t)) if on)
+        t, whole = added(t)
+        cls = " ".join(c for c, on in (("first", first), ("small-print", small_type), ("verse", "<br/>" in t),
+                                       ("added", whole)) if on)
         out.append(f'<p class="{cls}">{t}</p>' if cls else f"<p>{t}</p>")
         first = False
     return out, len(refs)
+
+
+def added(t):
+    """A paragraph the second edition added (the whole of it: True), or words it added in one (a span)."""
+    pb = r"((?:<span class=\"pb\"[^>]*></span>)*)"
+    m = re.fullmatch(pb + ADD_IN + "([^" + ADD_IN + ADD_OUT + "]*)" + ADD_OUT + pb, t, re.S)
+    if m:
+        return m.group(1) + m.group(2) + m.group(3), True
+    t = re.sub(ADD_IN + FIRST_IN + "([^" + FIRST_OUT + "]*)" + FIRST_OUT,
+               lambda m: f'<span class="added" data-first-edition="{html.escape(re.sub("<[^>]+>", "", m.group(1)))}">', t)
+    return t.replace(ADD_IN, '<span class="added">').replace(ADD_OUT, "</span>"), False
+
+
+# figures the second edition added: (file in artwork/figures, caption, description, width in % of the text)
+NEW_FIGURES = {"triple-tau": ("The Triple Tau", "Three tau crosses joined in one figure: a T standing upright on "
+                              "the crossbar of an H, all drawn in outline.", 28)}
+
+
+def new_figure(name, marks):
+    caption, alt, width = NEW_FIGURES[name]
+    return (f'<div class="figure added-figure" id="{name}" style="width: {width}%">{marks}'
+            f'<p class="figure-img"><img src="images/{name}.png" alt="{html.escape(alt)}"/></p>'
+            f'<p class="figure-caption">{caption}</p></div>')
 
 
 def after_marks(t, f):
@@ -891,9 +1008,12 @@ def notes_html(sec, nrefs):
         return ""
     asides = []
     for k, (pdf, n, text) in enumerate(sec.notes, 1):
-        t = f'<a class="fn-back" href="#ref{k}" title="Back to the text">{n}</a> ' + typeset(text)
-        t += f' <span class="fn-page">(p. {page_label(pdf)})</span>'
-        asides.append(f'<aside class="footnote" epub:type="footnote" role="doc-footnote" id="note{k}"><p>{t}</p></aside>')
+        body, new = added(typeset(text))
+        t = f'<a class="fn-back" href="#ref{k}" title="Back to the text">{n}</a> ' + body
+        t += f' <span class="fn-page">(p. {page_label(pdf)}{", second edition" if new else ""})</span>'
+        cls = ' class="added"' if new else ""
+        asides.append(f'<aside class="footnote" epub:type="footnote" role="doc-footnote" id="note{k}"><p{cls}>{t}</p>'
+                      '</aside>')
     return ('<section class="footnotes" epub:type="footnotes" role="doc-endnotes">'
             '<h2 class="footnotes-heading">Footnote' + ("s" if len(asides) > 1 else "") + "</h2>"
             + "\n".join(asides) + "</section>")
@@ -917,20 +1037,29 @@ def signed(sec):
 
 def render_signed(sec, heading):
     sigs = signed(sec)
+    later, later_sigs = [], []
+    if sigs and ADD_IN in sigs[-1][1] and sec.items and ADD_IN in sec.items[-1][1]:
+        later_sigs, later = sigs, [sec.items.pop()]     # the second edition's note, signed after the first's signature
+        sigs = signed(sec)
     body, n = render_items(sec)
+
     def line(t):
-        t = typeset(t)
+        t = added(typeset(t))[0]
         if re.fullmatch(r"[A-Z]{2,}( [A-Z]{2,})+", t):           # ANNIE BESANT, in small capitals
             return f'<p><span class="sc">{t.title()}</span></p>'
         return f"<p>{t}</p>"
     body.append('<div class="signature">' + "".join(line(t) for _, t, _ in sigs) + "</div>")
+    for _, t, _ in later:
+        body.append(f'<p class="added first">{added(typeset(t))[0]}</p>')
+    if later_sigs:
+        body.append('<div class="signature added">' + "".join(line(t) for _, t, _ in later_sigs) + "</div>")
     return page_doc(sec.title, header("", heading) + "\n".join(body) + notes_html(sec, n))
 
 
 def title_page(sec):
     marks = typeset("".join(sec.pending))
     return page_doc("The Hidden Life in Freemasonry", f"""<div class="title-page" epub:type="titlepage">{marks}
-  <p class="edition-tag">1926 · Reader’s Edition</p>
+  <p class="edition-tag">1926 · with the additions of the second edition · Reader’s Edition</p>
   <h1 class="book-title">The Hidden Life<br/>in Freemasonry</h1>
   <hr class="ornament-rule"/>
   <p class="book-by">By</p>
@@ -947,6 +1076,51 @@ def frontispiece():
     return page_doc("Frontispiece", f'<div class="frontispiece-page">{plate("I")}</div>')
 
 
+def chapter_ix():
+    """The second edition's chapter IX, "The Higher Degrees", from text/second-edition.md."""
+    c = Section("ch09.xhtml", "Chapter IX")
+    c.roman, c.name, c.sections, c.found, c.added = "IX", "The Higher Degrees", [], [], True
+    for b in re.split(r"\n\s*\n", second_edition()[1].strip()):
+        figure_ = re.fullmatch(r"\[figure: ([\w-]+)\]", b)
+        if b.startswith("### "):
+            c.sections.append(b[4:].strip())
+            c.add("h", b[4:].strip())
+        elif figure_:
+            c.add("newfig", figure_.group(1))
+        elif b.startswith("| "):
+            c.add("p", f" {VERSE_LINE} ".join(l[2:] for l in b.split("\n")), joinable=False)
+        elif b.startswith("> "):
+            c.add("p", SMALL + md_italic(b[2:]), joinable=False)
+        else:
+            c.add("p", md_italic(b), joinable=False)
+    return c
+
+
+def additions_page(where):
+    """A list of everything the second edition adds, with the first edition's wording where it rewrites."""
+    rows = []
+    for pdf, old, new, remark in second_edition()[0]:
+        label = page_label(pdf)
+        words = re.findall(r"\{\+(.*?)\+\}", new, re.S)
+        text = " ".join(re.sub(r"\[\^.*?\]|[*>|]", "", w).strip() for w in words)
+        short = " ".join(text.split()[:14]) + (" …" if len(text.split()) > 14 else "")
+        notes = len(re.findall(r"\[\^", new))
+        what = f"{len(text.split())} words" + (f", {notes} note{'s' if notes > 1 else ''}" if notes else "")
+        link = f'<a href="{where[label]}#p{label}">p. {label}</a>' if label in where else f"p. {label}"
+        rows.append(f'<li>{link}: “{typeset(md_italic(short))}” <span class="toc-pg">{what}</span>'
+                    + (f'<p class="toc-summary">{typeset(md_italic(remark))}</p>' if remark else "") + "</li>")
+    return page_doc("The Second Edition", header("", "The Second Edition") + """
+<p class="first readers-note">The second edition adds a chapter, a figure, and the passages, sentences and notes listed
+here, all taken into this edition. In the text, a paragraph the second edition added has a rule in the margin, and
+words it added inside a paragraph are underlined with dots; its notes say “second edition”. Two sentences it rewrote are
+given in its wording, with the first edition’s below. The second edition’s “few trifling corrections” are not taken
+over.</p>
+<ul class="toc-list">
+<li><a href="ch09.xhtml">Chapter IX: The Higher Degrees</a>, with a figure, the Triple Tau
+<span class="toc-pg">a new chapter</span></li>
+""" + "\n".join(rows) + "</ul>")
+
+
 def chapter_doc(c):
     body, n = render_items(c)
     first = ""
@@ -957,7 +1131,8 @@ def chapter_doc(c):
         marks = ""
     else:
         marks = ""
-    head = header(f"Chapter {c.roman}", typeset(c.name))
+    head = header(f"Chapter {c.roman}", typeset(c.name),
+                  "Added in the second edition" if getattr(c, "added", False) else None)
     return page_doc(f"Chapter {c.roman}: {c.name}", marks + head + first + "\n".join(body) + notes_html(c, n)), n
 
 
@@ -1061,7 +1236,7 @@ def render_index(sec, where):
 
 # The book's references to its own pages, chapters and plates, which become links: (the text as built, the part that
 # links, the target: a page number, "ch:II" or "plate:II").
-REFERENCES = []
+REFERENCES = [("(See p. 175.)", "p. 175", "175")]     # in chapter IX, the second edition's
 
 
 def link_references(docs, chapters):
@@ -1080,7 +1255,7 @@ def link_references(docs, chapters):
 
 
 # The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.1", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.2", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/the-hidden-life-in-freemasonry"
 
 
@@ -1094,8 +1269,18 @@ def edition_credit():
 def about_page():
     return page_doc("About This Edition", header("", "About This Edition") + """
 <p class="first">This Reader’s Edition follows the first edition of <i>The Hidden Life in Freemasonry</i>, published
-by the Theosophical Publishing House at Adyar, Madras, in 1926. The second edition (1928) adds a chapter, “The Higher
-Degrees”, and a few passages and notes; they are not in this edition.</p>
+by the Theosophical Publishing House at Adyar, Madras, in 1926, and takes in what the second edition (1928) adds: a
+chapter, “The Higher Degrees”, which comes in as chapter IX (the first edition’s IX and X become X and XI), with a
+figure, the Triple Tau, and some twenty passages, sentences and notes in the other chapters. In the text a paragraph the
+second edition added has a rule in the margin, and words it added inside a paragraph are underlined with dots; its notes
+say “second edition”, and the page “The Second Edition” at the back lists every addition. Where it rewrites a sentence,
+which it does twice, its wording is given, and the first edition’s is on that page. Its “few trifling corrections” are
+not taken over, and the index, the book’s own, does not cover the additions.</p>
+<p>No scan of the second edition is to be had. Its additions are taken from a retyped text of it (Internet Archive,
+<i>The Hidden Life in Freemasonry</i> by C. W. Leadbeater, a transcription of the 1926 “Second Edition”), read through
+for the retyping’s slips (“slowing” for showing, “map” for may, “zee” for we), which are put right. The rolled plate,
+“The Masonic Temple”, which is missing from the copy of the first edition, is taken from the same source, at the low
+resolution it has there.</p>
 <p>The text was read from Google’s scan of the University of Michigan’s copy and checked against two further
 readings of the same scan, and against a retyped text of the second edition. The footnotes, which the reading of the scan mostly lost, were read off the page one by
 one. The figures and plates are cropped from the scan; the five plates the book prints sideways
@@ -1122,11 +1307,13 @@ def contents_page(chapters, sec):
             '<li><a href="preface.xhtml">Author’s Preface</a></li></ul>',
             '<h2 class="toc-group">Chapters</h2><ul class="toc-list">']
     for c in chapters:
+        where = f"p. {c.labels[0]}" if c.labels else "second edition"
         rows.append(f'<li><a href="{c.file}">Chapter {c.roman}: {typeset(c.name)}</a> '
-                    f'<span class="toc-pg">p. {c.labels[0]}</span>'
+                    f'<span class="toc-pg">{where}</span>'
                     f'<p class="toc-summary">{typeset(". ".join(c.sections))}.</p></li>')
     rows.append("</ul>")
     rows.append('<h2 class="toc-group">Back Matter</h2><ul class="toc-list">'
+                '<li><a href="additions.xhtml">The Second Edition</a></li>'
                 '<li><a href="index.xhtml">Index</a></li>'
                 '<li><a href="about.xhtml">About This Edition</a></li></ul>')
     return page_doc("Contents", header("Reader’s Edition", "Contents") + "\n".join(rows))
@@ -1139,9 +1326,14 @@ def plates_page(sec, plate_file):
         where = "Frontispiece" if after is None else f"facing p. {page_label(after)}"
         rows.append(f'<li><a href="{plate_file[roman]}#plate{roman}">{roman}. {typeset(" ".join(caption))}</a>'
                     f'{" (coloured)" if coloured else ""} <span class="toc-pg">{where}</span></li>')
-    note = ('<p class="readers-note">The list in the book begins with a rolled plate, “The Masonic Temple” '
-            '(coloured), which is not in the copy this edition was made from.</p>')
-    return page_doc("Plates", header("", "Plates") + marks + '<ul class="toc-list">' + "".join(rows) + "</ul>" + note)
+    rows.insert(0, '<li><a href="#rolled">Rolled: The Masonic Temple</a> (coloured)</li>')
+    rolled = ('<div class="plate" id="rolled"><p class="figure-img"><img src="images/plate00.jpg" alt="The Masonic '
+              'Temple: a long pillared hall in a Greek style, the Brethren seated along its sides, seen from one '
+              'end."/></p><p class="figure-caption">Rolled plate</p><p class="plate-title">The Masonic Temple</p>'
+              '<p class="readers-note">The book’s list of plates begins with this one, issued rolled; it is not in '
+              'the copy this edition was made from, and is taken from the second edition (its Plate 0) at the low '
+              'resolution of the Internet Archive’s copy.</p></div>')
+    return page_doc("Plates", header("", "Plates") + marks + '<ul class="toc-list">' + "".join(rows) + "</ul>" + rolled)
 
 
 def nav_doc(chapters, page_targets):
@@ -1150,7 +1342,8 @@ def nav_doc(chapters, page_targets):
            '<li><a href="preface.xhtml">Author’s Preface</a></li>']
     for c in chapters:
         toc.append(f'<li><a href="{c.file}">Chapter {c.roman}: {typeset(c.name)}</a></li>')
-    toc += ['<li><a href="index.xhtml">Index</a></li>', '<li><a href="about.xhtml">About This Edition</a></li>']
+    toc += ['<li><a href="additions.xhtml">The Second Edition</a></li>', '<li><a href="index.xhtml">Index</a></li>',
+            '<li><a href="about.xhtml">About This Edition</a></li>']
     plist = "\n".join(f'<li><a href="{f}#p{l}">{l}</a></li>' for l, f in page_targets)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
@@ -1197,7 +1390,7 @@ def opf(files, images):
 <dc:language>en</dc:language>
 <dc:date>1926</dc:date>
 <dc:publisher>Reader's Edition</dc:publisher>
-<dc:description>The first edition (Adyar, Madras: The Theosophical Publishing House, 1926), with a foreword by Annie Besant, rebuilt from a scan.</dc:description>
+<dc:description>The first edition (Adyar, Madras: The Theosophical Publishing House, 1926), with a foreword by Annie Besant, rebuilt from a scan, with the additions of the second edition (1928): a chapter on the higher degrees and some twenty passages, marked in the text.</dc:description>
 <dc:source>https://books.google.com/books?id=sgrOAAAAMAAJ</dc:source>
 <meta property="dcterms:modified">{modified}</meta>
 <meta property="schema:accessMode">textual</meta>
@@ -1225,6 +1418,9 @@ def main():
     pages = load_pages()
     build_vocab(pages)
     title, foreword, preface, contents, plates_sec, chapters, index = build_sections(pages)
+    chapters.insert(8, chapter_ix())                           # the second edition's chapter, after the Third Degree
+    for k, c in enumerate(chapters, 1):
+        c.file = f"ch{k:02d}.xhtml"
     sections = [title, foreword, preface, contents, plates_sec] + chapters + [index]
     page_targets = [(l, s.file) for s in sections for l in s.labels]
 
@@ -1242,13 +1438,14 @@ def main():
         docs[c.file], n = chapter_doc(c)
         nfoot += n
     where = {l: f for l, f in page_targets}
+    docs["additions.xhtml"] = additions_page(where)
     docs["index.xhtml"], linked = render_index(index, where)
     docs["about.xhtml"] = about_page()
     plate_file = {r: f for f, x in docs.items() for r in re.findall(r'id="plate([IVX]+)"', x)}
     docs["plates.xhtml"] = plates_page(plates_sec, plate_file)
     link_references(docs, chapters)
 
-    leftovers = [f for f, x in docs.items() if re.search(r"[\x00-\x08\x0e\x0f]|\$", x)]
+    leftovers = [f for f, x in docs.items() if re.search(r"[\x00-\x08\x0e-\x15]|\$", x)]
     if leftovers:
         sys.exit(f"control characters or OCR math left in {leftovers}")
     files = list(docs)

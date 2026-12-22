@@ -6,7 +6,7 @@
 
 <p align="center">
   <em>by C. W. Leadbeater, with a foreword by Annie Besant<br>
-  first edition (Adyar, Madras: The Theosophical Publishing House, 1926)</em><br>
+  first edition (Adyar, Madras: The Theosophical Publishing House, 1926), with the second edition's additions</em><br>
   A Reader's Edition for phones, e-readers and print
 </p>
 
@@ -21,9 +21,9 @@
 
 *The Hidden Life in Freemasonry* is C. W. Leadbeater's account of what the Masonic ritual means, as he understood it
 as a Theosophist and a member of the Co-Masonic Order: the Lodge and its fittings, the opening of the Lodge, the three
-degrees, the Egyptian Mysteries he believed Masonry came from, and "Two Wonderful Rituals" of ancient Egypt. This
-edition rebuilds the 1926 first edition from a scan, so you can read it comfortably on a phone or e-reader, or print
-it.
+degrees, the higher degrees, the Egyptian Mysteries he believed Masonry came from, and "Two Wonderful Rituals" of
+ancient Egypt. This edition rebuilds the 1926 first edition from a scan and takes in everything the second edition
+added, marked, so you can read it comfortably on a phone or e-reader, or print it.
 
 ## Downloads
 
@@ -32,7 +32,7 @@ it.
 | | |
 |---|---|
 | [**EPUB**](https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Kobo, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: footnotes pop up, and the contents, plates and index are a tap away. |
-| [**PDF**](https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.pdf) | For a computer, or for printing: 309 pages at 6 × 9 inches, with every link working. |
+| [**PDF**](https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.pdf) | For a computer, or for printing: 346 pages at 6 × 9 inches, with every link working. |
 
 ### The original book
 
@@ -47,20 +47,41 @@ ScanRead.AI), are in [`original/`](original/).
 
 ## Why this edition
 
-This is the first edition of 1926. The second (1928) adds a chapter, "The Higher Degrees", and a few passages and
-notes; no free scan of it was found, so it is not used. The free text of the book at the Internet Archive is a
-retyped copy of the second edition: no page numbers to cite, every paragraph numbered, the figures pasted in at low
-resolution. This edition is set from the page images of the first edition, with the book's own page numbers, plates
-and index.
+The free text of the book at the Internet Archive is a retyped copy of the second edition (1928): no page numbers to
+cite, every paragraph numbered, the figures pasted in at low resolution. This edition is set from the page images of
+the first edition of 1926, with the book's own page numbers, plates and index, and adds to it what the second edition
+added, so you have the whole book:
+
+- **Chapter IX, "The Higher Degrees"** (nearly 10,000 words): Installation, the Mark Degree, the Holy Royal Arch,
+  the Rose-Croix, Black and White Masonry (the degrees up to the 33°), and how the powers they confer are to be used. It comes in
+  where the second edition puts it, after the Third Degree, so the first edition's chapters IX and X are X and XI
+  here. Its figure, the Triple Tau, is redrawn from the retyped text's copy.
+- **Twenty-three passages, sentences and notes** in the other chapters: among them the holy ground of the Lodge, the
+  pillars as the pairs of opposites, the Tau as Father and Mother, the four stages of each Initiation, the
+  cable-tow as the "silver cord", Bro. Wilmshurst on Hiram and on the Master's "last and greatest trial", and a
+  vision of the temple of brotherhood.
+
+The additions are marked, so you can always tell the two editions apart: an added paragraph has a rule in the
+margin, words added inside a paragraph are underlined with dots, and an added note says "second edition". A page at
+the back, "The Second Edition", lists every addition with a link to its page. Where the second edition rewrites a
+sentence (twice), its wording is used and the first edition's is given on that page. Its "few trifling corrections"
+are not taken over, and the book's index does not cover the additions.
+
+No scan of the second edition is to be had, so the additions are taken from the retyped text, in
+[`text/second-edition.md`](text/second-edition.md), with the retyping's slips put right ("slowing" for *showing*,
+"zee" for *we*).
 
 ## What the edition adds
 
 - **The plates, in colour where the book has colour.** Plates I to XI, from the Egyptian apron of the frontispiece
   to the Temple of the Angels, each on a page of its own with its title, and listed in a Plates page that links to
-  each one. The five the book prints sideways are turned upright. The book's list begins with a rolled plate, "The Masonic Temple", which this copy does not have.
+  each one. The five the book prints sideways are turned upright. The book's list begins with a rolled plate, "The Masonic
+  Temple", which this copy does not have; it is taken from the second edition, at the low resolution of the retyped
+  text's copy.
 - **The figures.** All 16 line figures, cropped from the full-resolution scan at their printed size, each with a
   description for screen readers. The book's tables are set as tables.
-- **Footnotes that pop up.** All 51, read off the scan one by one (the OCR had lost most of them), linked both ways.
+- **Footnotes that pop up.** All 51 of the first edition, read off the scan one by one (the OCR had lost most of
+  them), and the second edition's 8, linked both ways.
 - **The book's own index, working.** Each of its page numbers is a link to the page, with an A–Z bar and the
   sub-entries indented as printed. Three page numbers the book got wrong are corrected so the links land.
 - **The 1926 page numbers.** Each original page is marked, and "go to page" in your reader uses the printed
@@ -86,6 +107,8 @@ with the edition was checked too, and the other differences were read through.
 - Three pages that face a plate (pp. 154, 210 and 322) are too faded in the scan to read whole. Their text is taken
   from the second edition and checked word by word against what the scan still shows; where the editions differ,
   the first is followed.
+- The second edition's additions were read through against the retyped text, which is all there is of them; they
+  are in the comparison with it below, where a word that differs is listed.
 - [`proofreading/worklist.md`](proofreading/worklist.md), the word-by-word comparison, is at none, and so is the
   list to check in [`proofreading/retyped.md`](proofreading/retyped.md), the comparison with the retyped text.
   [`proofreading/book-errors.md`](proofreading/book-errors.md) records the places checked where the edition is right
@@ -126,7 +149,8 @@ epubcheck "build/The Hidden Life in Freemasonry.epub"   # the official validator
 
 ```
 original/        the 1926 scan, the ScanRead.AI OCR text, and the Internet Archive's retyped second edition
-artwork/         the cover, the 16 figures (figures/) and the 11 plates (plates/)
+text/            the second edition's additions (second-edition.md), which the build puts in
+artwork/         the cover, the 16 figures and the Triple Tau (figures/) and the 12 plates (plates/)
 scripts/
   build_epub.py         turns the OCR into the EPUB: every correction is here
   build_pdf.py          typesets the EPUB as a PDF

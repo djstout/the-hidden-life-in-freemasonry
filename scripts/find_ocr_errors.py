@@ -51,6 +51,7 @@ def tokens(text):
     text = re.sub(r"-\s*\n\s*", "", text)          # line-end hyphens in the readings
     text = re.sub(r"(?<=\w)-(?=\w)", "", text)
     text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))     # Brahmā
+    text = text.replace("æ", "ae").replace("Æ", "Ae").replace("œ", "oe").replace("Œ", "Oe")      # anæsthesia
     return [norm_word(w) for w in re.findall(r"[A-Za-z0-9]+(?:['’][A-Za-z]+)*", text) if norm_word(w)]
 
 
@@ -58,17 +59,34 @@ def tokens(text):
 # The edition, page by page
 # ---------------------------------------------------------------------------------------------------------------
 
-def edition_pages():
+# words the second edition added inside a paragraph; where it rewrote, the first edition's words are kept with them
+ADDED_SPAN = re.compile(r'<span class="added"(?: data-first-edition="([^"]*)")?>'
+                        r'((?:<span class="pb"[^>]*></span>|[^<]|<(?!/?span\b)[^>]*>)*)</span>')
+
+
+def edition_pages(second_edition=False):
+    """The edition's text by printed page. The second edition's additions are left out, unless `second_edition`:
+    then they are kept, and its chapter IX, which has no page of the first edition, goes with the page before it."""
     z = zipfile.ZipFile(EPUB)
     opf = z.read("OEBPS/package.opf").decode()
     items = dict(re.findall(r'<item id="([^"]+)" href="([^"]+)"', opf))
     spine = [items[i] for i in re.findall(r'<itemref idref="([^"]+)"', opf)]
     pages, foot = defaultdict(str), defaultdict(str)
+    last = None
     for f in spine:
         x = z.read(f"OEBPS/{f}").decode()
+        if f == "additions.xhtml" or (not second_edition and "Added in the second edition" in x):
+            continue
+        if not second_edition:
+            x = re.sub(r'<aside class="footnote"[^>]*><p class="added">.*?</aside>', "", x, flags=re.S)
+            x = re.sub(r'<p class="[^"]*\badded\b[^"]*">.*?</p>', "", x, flags=re.S)
+            x = re.sub(r'<div class="signature added">.*?</div>', "", x, flags=re.S)
+            x = ADDED_SPAN.sub(lambda m: " " + (m.group(1) or "") + " "
+                               + "".join(re.findall(r'<span class="pb"[^>]*></span>', m.group(2))), x)
         x = re.sub(r'<div class="chapter-header">.*?</div>', "", x, flags=re.S)
         x = re.sub(r'<p class="(readers-note|az-bar)[^"]*">.*?</p>', "", x, flags=re.S)
         x = re.sub(r'<div class="plate".*?</div>', "", x, flags=re.S)          # printed on the plate's own leaf
+        x = re.sub(r'<div class="figure added-figure".*?</div>', "", x, flags=re.S)   # the second edition's figure
         x = re.sub(r'<div class="table-wrap">.*?</div>', "", x, flags=re.S)    # the tables: checked by hand (TABLES)
         x = re.sub(r'<h2 class="idx-letter"[^>]*>(<span class="pb"[^>]*></span>)*[^<]*</h2>',
                    lambda m: m.group(1) or "", x)
@@ -76,12 +94,15 @@ def edition_pages():
         notes = re.findall(r'<aside class="footnote".*?</aside>', x, flags=re.S)
         x = re.sub(r'<section class="footnotes".*?</section>', "", x, flags=re.S)
         for n in notes:
-            m = re.search(r'\(p\. ([^)]+)\)</span>', n)
+            m = re.search(r'\(p\. ([^)]+?)(?:, second edition)?\)</span>', n)
             foot[m.group(1)] += "\n" + re.sub(r"<[^>]+>", " ", n.replace(m.group(0), ""))
         x = re.sub(r'<a class="fn-ref"[^>]*>[^<]*</a>', "", x)
         x = x[x.find("<body"):]
         parts = re.split(r'<span class="pb" id="p([^"]+)"[^>]*></span>', x)
+        if second_edition and len(parts) == 1 and last:
+            pages[last] += "\n" + html.unescape(re.sub(r"<[^>]+>", " ", parts[0]))
         for k in range(1, len(parts), 2):
+            last = parts[k]
             pages[parts[k]] += "\n" + html.unescape(re.sub(r"<[^>]+>", " ", parts[k + 1]))
     for label, t in foot.items():                     # footnotes are printed at the foot of the page
         pages[label] += "\n" + html.unescape(t)

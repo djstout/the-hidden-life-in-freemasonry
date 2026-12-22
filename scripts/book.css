@@ -634,3 +634,15 @@ table.qualities td.brace {
   border-left: 1px solid #8a8070;
   padding-left: 0.6em;
 }
+
+/* The second edition's additions: a rule in the margin for a paragraph, dots under words added inside one */
+p.added {
+  border-left: 2px solid #b39b5f;
+  padding-left: 0.6em;
+}
+span.added {
+  border-bottom: 1px dotted #8c7645;
+}
+.added-figure .figure-caption {
+  font-variant: small-caps;
+}

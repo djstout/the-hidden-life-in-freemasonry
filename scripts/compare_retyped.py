@@ -46,18 +46,23 @@ def settled():
 
 
 def main():
-    pages = edition_pages()
-    ed, where, ga, vi = [], [], [], []           # the edition's words, their page, and the readings' words there
+    pages = edition_pages(second_edition=True)          # the additions too: they are proofread against it
+    first = edition_pages()                              # and without them, to know which words they are
+    ed, where, ga, vi, is_new = [], [], [], [], []           # the edition's words, their page, and the readings' words there
     for pdf in BODY_PAGES:
         label = page_label(pdf)
         if label not in pages:
             continue
         words = tokens(pages[label])
+        new = set(range(len(words)))                      # the second edition's words on this page
+        for blk in SequenceMatcher(None, tokens(first.get(label, "")), words, autojunk=False).get_matching_blocks():
+            new -= set(range(blk.b, blk.b + blk.size))
         a, b = tokens(reading("google", pdf)), tokens(reading("vision", pdf))
         ma, ia = align(words, a) if a else ([None] * len(words), {})
         mb, ib = align(words, b) if b else ([None] * len(words), {})
         for i, w in enumerate(words):
             ed.append(w)
+            is_new.append(i in new)
             where.append((label, pdf))
             ga.append((ma[i], ia.get(i, [])))
             vi.append((mb[i], ib.get(i, [])))
@@ -94,7 +99,8 @@ def main():
             continue       # captions and note numbers, which it lacks; l. . . (left), which it types as 1
         row = (f"p. {label} (scan {pdf})", edw or "—", rtw or "—",
                f"{ctx(i1)} *{edw or '^'}* {' '.join(ed[i2:i2 + 5])}")        # not bold: a bold number is a count
-        if (pdf not in FADED_PAGES and pdf not in TABLES and readings_have(i1, i2, rt[j1:j2])
+        if (pdf not in FADED_PAGES and pdf not in TABLES and not (i2 > i1 and all(is_new[k] or ed[k].isdigit() for k in range(i1, i2)))
+                and readings_have(i1, i2, rt[j1:j2])
                 and (label, edw) not in done):
             suspect.append(row)
         else:

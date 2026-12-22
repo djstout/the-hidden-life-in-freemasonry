@@ -146,3 +146,15 @@ with Time and Stout & Allied Families.
     "C. W. L.", which the OCR lost, is put back. Plates I, II, V, VII and XI, printed sideways, are turned upright.
     The plates are not signed: the preface thanks the Rev. E. Warner and Mrs. M. R. St. John for the drawings
     (README and note on the text). Released as v1.1 (EPUB, PDF of 309 pages); the library and the Kindle have it.
+11. Reader's Edition 1.2 (22 Dec 2026): the second edition's additions. The retyped text at the Internet Archive is the
+    second edition (it cites *The Chakras*, 1927; Phoenixmasonry and Global Grey are the same transcription, with the
+    same slips); no scan of the second edition is free. Its additions, found by comparing it with the edition, read
+    through and put right, are in `text/second-edition.md`: 23 passages, sentences and notes (two of them rewrites,
+    with the 1926 wording kept for the list at the back) and chapter IX, "The Higher Degrees", with the Triple Tau
+    (redrawn from the transcription's image). The build puts them in after the italics, so the lists still match the
+    1926 text; they are marked (rule in the margin, dotted underline, "second edition" on a note) and listed on a page
+    "The Second Edition". The first edition's chapters IX and X are X and XI. The rolled plate, "The Masonic Temple",
+    is the transcription's Plate 0. `find_ocr_errors.py` leaves the additions out (a rewrite keeps the 1926 words in
+    the span); `compare_retyped.py` keeps them and never counts an added word as one to check. Kept as the
+    transcription has it: "in the hands of the Bros. alone" in chapter IX, though "he" follows. Not found to be additions: Diagram 1, Fig. 13,
+    Diagram X, p. 292's list, the notes to pp. 88 and 139.
