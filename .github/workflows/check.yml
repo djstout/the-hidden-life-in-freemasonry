@@ -25,6 +25,9 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+
       - name: Build the EPUB
         run: python3 scripts/build_epub.py
 
