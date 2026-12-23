@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="artwork/cover.jpg" alt="Cover of the Reader's Edition: The Hidden Life in Freemasonry, by C. W. Leadbeater, 1926" width="260">
+  <img src="artwork/cover.jpg" alt="Cover of the Anamnesis Edition: The Hidden Life in Freemasonry, by C. W. Leadbeater, 1926" width="260">
 </p>
 
 <h1 align="center">The Hidden Life in Freemasonry</h1>
@@ -7,12 +7,12 @@
 <p align="center">
   <em>by C. W. Leadbeater, with a foreword by Annie Besant<br>
   first edition (Adyar, Madras: The Theosophical Publishing House, 1926), with the second edition's additions</em><br>
-  A Reader's Edition for phones, e-readers and print
+  An Anamnesis Edition for phones, e-readers and print
 </p>
 
 <p align="center">
-  <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.epub"><b>Reader's Edition EPUB</b></a> ·
-  <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.pdf"><b>Reader's Edition PDF</b></a><br>
+  <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.epub"><b>Anamnesis Edition EPUB</b></a> ·
+  <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.pdf"><b>Anamnesis Edition PDF</b></a><br>
   <a href="original/The%20Hidden%20Life%20in%20Freemasonry%20(1926)%20-%20scan.pdf">Original book (PDF)</a> ·
   <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases">All releases</a>
 </p>
@@ -27,7 +27,7 @@ added, marked, so you can read it comfortably on a phone or e-reader, or print i
 
 ## Downloads
 
-### The Reader's Edition
+### The Anamnesis Edition
 
 | File | Description |
 |---|---|

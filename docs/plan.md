@@ -1,4 +1,4 @@
-# Plan: The Hidden Life in Freemasonry — Reader's Edition
+# Plan: The Hidden Life in Freemasonry — Anamnesis Edition
 
 Folder: `~/Projects/Readers Editions/Leadbeater - The Hidden Life in Freemasonry (1926)`. Modelled on Tertium Organum, which is modelled on An Experiment
 with Time and Stout & Allied Families.
@@ -69,7 +69,7 @@ with Time and Stout & Allied Families.
 - Linked contents; page markers with the printed numbers (roman and arabic) and a page list.
 - The book's own index (p. 339), its page numbers linked to the pages.
 - A short note on the text: edition, what was corrected, the rights note, and the "This Edition" credit
-  (Reader's Edition 1.0, prepared by Daniel Stout II, with the repo link). No credit in the README.
+  (Anamnesis Edition 1.0, prepared by Daniel Stout II, with the repo link). No credit in the README.
 
 ## 6. Outputs
 - EPUB (EPUBCheck clean) and a 6 × 9 PDF; a cover in the same style as the others; make_release.py and the GitHub
@@ -130,11 +130,11 @@ with Time and Stout & Allied Families.
    note at the foot of p. 38, a line read twice (p. 313), a footnote also given as text (p. 140; the build now drops
    any such). Two readings kept as printed are in `proofreading/book-errors.md`.
 8. ~~README, cover, build_pdf.py, make_release.py, GitHub Actions~~. Repository created (djstout/the-hidden-life-in-freemasonry,
-   public, 22 Dec 2026); the GitHub check passes; Reader's Edition 1.0 released as v1.0 (EPUB, PDF of 308 pages).
-9. ~~The Kindle and the library~~: "C. W. Leadbeater - The Hidden Life in Freemasonry (Reader's Edition).epub" in
-   `My Library/Spirituality`, with the other Reader's Editions, on the Mac and on the Kindle (22 Dec 2026; both the
+   public, 22 Dec 2026); the GitHub check passes; Anamnesis Edition 1.0 released as v1.0 (EPUB, PDF of 308 pages).
+9. ~~The Kindle and the library~~: "C. W. Leadbeater - The Hidden Life in Freemasonry (Anamnesis Edition).epub" in
+   `My Library/Spirituality`, with the other Anamnesis Editions, on the Mac and on the Kindle (22 Dec 2026; both the
    same bytes as the v1.0 release).
-10. Reader's Edition 1.1 (22 Dec 2026). `compare_retyped.py`: the edition against the retyped text, word by word; a
+10. Anamnesis Edition 1.1 (22 Dec 2026). `compare_retyped.py`: the edition against the retyped text, word by word; a
     difference where Google or Vision has the retyped word is checked (`proofreading/retyped.md`, at zero, in the
     GitHub check), the rest read through (1928 changes, slips in the retyped text). Found: *Freemasoury*, *Timxus*,
     *archaeological*, two printer's sheet numbers in the text (32 on p. 249, 42 on p. 329), and p. 313 (two lines
@@ -146,7 +146,7 @@ with Time and Stout & Allied Families.
     "C. W. L.", which the OCR lost, is put back. Plates I, II, V, VII and XI, printed sideways, are turned upright.
     The plates are not signed: the preface thanks the Rev. E. Warner and Mrs. M. R. St. John for the drawings
     (README and note on the text). Released as v1.1 (EPUB, PDF of 309 pages); the library and the Kindle have it.
-11. Reader's Edition 1.2 (22 Dec 2026): the second edition's additions. The retyped text at the Internet Archive is the
+11. Anamnesis Edition 1.2 (22 Dec 2026): the second edition's additions. The retyped text at the Internet Archive is the
     second edition (it cites *The Chakras*, 1927; Phoenixmasonry and Global Grey are the same transcription, with the
     same slips); no scan of the second edition is free. Its additions, found by comparing it with the edition, read
     through and put right, are in `text/second-edition.md`: 23 passages, sentences and notes (two of them rewrites,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Reader's Edition EPUB of *The Hidden Life in Freemasonry* (C. W. Leadbeater, 1926).
+"""Build the Anamnesis Edition EPUB of *The Hidden Life in Freemasonry* (C. W. Leadbeater, 1926).
 
     python3 scripts/build_epub.py      # writes build/The Hidden Life in Freemasonry.epub
 
@@ -1059,7 +1059,7 @@ def render_signed(sec, heading):
 def title_page(sec):
     marks = typeset("".join(sec.pending))
     return page_doc("The Hidden Life in Freemasonry", f"""<div class="title-page" epub:type="titlepage">{marks}
-  <p class="edition-tag">1926 · with the additions of the second edition · Reader’s Edition</p>
+  <p class="edition-tag">1926 · with the additions of the second edition · Anamnesis Edition</p>
   <h1 class="book-title">The Hidden Life<br/>in Freemasonry</h1>
   <hr class="ornament-rule"/>
   <p class="book-by">By</p>
@@ -1068,7 +1068,7 @@ def title_page(sec):
   <i>The Masters and the Path</i>, etc., etc.</p>
   <p class="book-author-sub">With a Foreword by Annie Besant</p>
   <p class="colophon-small">Adyar, Madras, India: The Theosophical Publishing House · 1926</p>
-  <p class="colophon-small">Reader’s Edition {EDITION} · Prepared by {EDITOR}</p>
+  <p class="colophon-small">Anamnesis Edition {EDITION} · Prepared by {EDITOR}</p>
 </div>""")
 
 
@@ -1254,21 +1254,21 @@ def link_references(docs, chapters):
         docs[f] = docs[f].replace(text, text.replace(part, f'<a class="xref" href="{href}">{part}</a>', 1))
 
 
-# The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.2", "2026", "Daniel Stout II"
+# The Anamnesis Edition: its number (raise it for each release) and who prepared it
+EDITION, EDITION_YEAR, EDITOR = "1.3", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/the-hidden-life-in-freemasonry"
 
 
 def edition_credit():
     return (f'<h2 class="section-heading">This Edition</h2>'
-            f'<p class="first">Reader’s Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
+            f'<p class="first">Anamnesis Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
             f'<p>The latest version, the scan it was made from and the scripts that build it are at '
             f'<a href="{REPO}">{REPO.removeprefix("https://")}</a>, where you can also report a mistake.</p>')
 
 
 def about_page():
     return page_doc("About This Edition", header("", "About This Edition") + """
-<p class="first">This Reader’s Edition follows the first edition of <i>The Hidden Life in Freemasonry</i>, published
+<p class="first">This Anamnesis Edition follows the first edition of <i>The Hidden Life in Freemasonry</i>, published
 by the Theosophical Publishing House at Adyar, Madras, in 1926, and takes in what the second edition (1928) adds: a
 chapter, “The Higher Degrees”, which comes in as chapter IX (the first edition’s IX and X become X and XI), with a
 figure, the Triple Tau, and some twenty passages, sentences and notes in the other chapters. In the text a paragraph the
@@ -1316,7 +1316,7 @@ def contents_page(chapters, sec):
                 '<li><a href="additions.xhtml">The Second Edition</a></li>'
                 '<li><a href="index.xhtml">Index</a></li>'
                 '<li><a href="about.xhtml">About This Edition</a></li></ul>')
-    return page_doc("Contents", header("Reader’s Edition", "Contents") + "\n".join(rows))
+    return page_doc("Contents", header("Anamnesis Edition", "Contents") + "\n".join(rows))
 
 
 def plates_page(sec, plate_file):
@@ -1389,7 +1389,7 @@ def opf(files, images):
 <meta refines="#editor" property="role" scheme="marc:relators">edt</meta>
 <dc:language>en</dc:language>
 <dc:date>1926</dc:date>
-<dc:publisher>Reader's Edition</dc:publisher>
+<dc:publisher>Anamnesis Edition</dc:publisher>
 <dc:description>The first edition (Adyar, Madras: The Theosophical Publishing House, 1926), with a foreword by Annie Besant, rebuilt from a scan, with the additions of the second edition (1928): a chapter on the higher degrees and some twenty passages, marked in the text.</dc:description>
 <dc:source>https://books.google.com/books?id=sgrOAAAAMAAJ</dc:source>
 <meta property="dcterms:modified">{modified}</meta>
