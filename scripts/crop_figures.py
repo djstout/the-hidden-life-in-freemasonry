@@ -103,7 +103,7 @@ def main():
     PLATE_OUT.mkdir(parents=True, exist_ok=True)
     for name, (pdf, box) in FIGURES.items():
         fig = whiten(drop_caption(trim(page_image(pdf).convert("L").crop(box))), 200)
-        fig.save(FIG_OUT / f"{name}.png", optimize=True)
+        fig.convert("RGB").save(FIG_OUT / f"{name}.png", optimize=True)    # RGB: KOReader shows grayscale as a blank box
         print(f"{name}: scan page {pdf}, {fig.width} × {fig.height}")
     for name, (pdf, box) in PLATES.items():
         im = page_image(pdf)
@@ -120,7 +120,7 @@ def main():
             plate = plate.resize((plate.width * PLATE_HEIGHT // plate.height, PLATE_HEIGHT), Image.LANCZOS)
         if name in SIDEWAYS:
             plate = plate.rotate(-90, expand=True)                # a quarter turn clockwise
-        plate.convert("RGB" if plate.mode == "RGB" else "L").save(PLATE_OUT / f"{name}.jpg", quality=82, optimize=True)
+        plate.convert("RGB").save(PLATE_OUT / f"{name}.jpg", quality=82, optimize=True, progressive=False, subsampling=0)    # always RGB: KOReader shows grayscale as a blank box
         print(f"{name}: scan page {pdf}, {plate.width} × {plate.height} {plate.mode}")
 
 
