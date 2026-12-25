@@ -12,3 +12,6 @@ build/*.pdf
 # Compiled Apple Vision helpers and Vision's line boxes, remade by the scripts that need them
 build/tools/
 build/vision-boxes/
+
+# The Kindle MOBI, rebuilt from the EPUB
+build/*.mobi

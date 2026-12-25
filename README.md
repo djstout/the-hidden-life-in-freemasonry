@@ -12,7 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.epub"><b>Anamnesis Edition EPUB</b></a> ·
-  <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.pdf"><b>Anamnesis Edition PDF</b></a><br>
+  <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.pdf"><b>Anamnesis Edition PDF</b></a> ·
+  <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.mobi"><b>Kindle MOBI</b></a><br>
   <a href="original/The%20Hidden%20Life%20in%20Freemasonry%20(1926)%20-%20scan.pdf">Original book (PDF)</a> ·
   <a href="https://github.com/djstout/the-hidden-life-in-freemasonry/releases">All releases</a>
 </p>
@@ -33,6 +34,7 @@ added, marked, so you can read it comfortably on a phone or e-reader, or print i
 |---|---|
 | [**EPUB**](https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Kobo, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: footnotes pop up, and the contents, plates and index are a tap away. |
 | [**PDF**](https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.pdf) | For a computer, or for printing: 346 pages at 6 × 9 inches, with every link working. |
+| [**MOBI**](https://github.com/djstout/the-hidden-life-in-freemasonry/releases/latest/download/The.Hidden.Life.in.Freemasonry.mobi) | For a Kindle: its web browser downloads this file straight to the Kindle (a Kindle's browser will not download an EPUB). It reads like the EPUB, with the same links and notes. |
 
 ### The original book
 
